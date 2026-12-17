@@ -33,6 +33,21 @@
   nav button { border:0; background:transparent; padding:10px 14px; font-size:14px; color:var(--sub); border-bottom:2px solid transparent; white-space:nowrap; }
   nav button.on { color:var(--navy); border-bottom-color:var(--navy); font-weight:600; }
   main { padding:22px 20px 40px; max-width:1120px; margin:0 auto; }
+  /* 넓은 화면: 메뉴를 왼쪽 세로로 */
+  @media (min-width:900px) {
+    header .inner { max-width:1240px; }
+    .shell { display:grid; grid-template-columns:196px minmax(0,1fr); gap:6px; max-width:1280px; margin:0 auto; padding:0 20px; }
+    nav { background:transparent; border:0; padding:22px 0 0; }
+    nav .inner { flex-direction:column; gap:2px; overflow:visible; position:sticky; top:16px; max-width:none; }
+    nav button { text-align:left; border-bottom:0; border-left:3px solid transparent; border-radius:0 10px 10px 0; padding:11px 14px; font-size:15px; }
+    nav button:hover { background:#EBEEF3; }
+    nav button.on { background:#fff; border-left-color:var(--navy); box-shadow:0 1px 3px rgba(15,23,42,.06); }
+    nav .grp { font-size:11px; color:#9aa2b1; padding:14px 14px 4px; }
+    main { max-width:none; margin:0; padding:22px 0 40px 18px; }
+  }
+  @media (max-width:899px) { nav .grp { display:none; } }
+  .cardbtns { display:flex; gap:8px; }
+  .cardbtns .btn { margin-top:0; }
   /* 넓은 화면 2단 배치 (900px 미만은 한 줄) */
   .cols { display:grid; gap:18px; align-items:start; }
   .cols > * { min-width:0; }
@@ -68,6 +83,27 @@
   .hcard .meta { color:var(--sub); font-size:13px; margin-top:6px; }
   .dot { width:8px; height:8px; border-radius:50%; flex:none; align-self:center; }
   .stat2 { display:flex; gap:22px; flex-wrap:wrap; }
+  /* 홈: 공지사항 · 보드판 */
+  .hboard { display:grid; gap:14px; margin-bottom:14px; align-items:start; }
+  @media (min-width:900px) { .hboard { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); } }
+  .notice { border-bottom:1px solid var(--line); padding:9px 0; }
+  .notice:last-of-type { border-bottom:0; }
+  .notice summary { cursor:pointer; list-style:none; display:flex; gap:8px; align-items:baseline; font-size:15px; }
+  .notice summary::-webkit-details-marker { display:none; }
+  .notice summary::before { content:'›'; color:var(--sub); transition:transform .15s; display:inline-block; }
+  .notice[open] summary::before { transform:rotate(90deg); }
+  .notice .imp { background:#FBE4E4; color:#B42318; border-radius:4px; font-size:11px; padding:1px 6px; flex:none; }
+  .notice .by { font-size:12px; color:var(--sub); margin-left:auto; white-space:nowrap; padding-left:8px; }
+  .notice .body { white-space:pre-wrap; font-size:14px; line-height:1.65; margin:8px 0 4px 14px; word-break:break-word; }
+  .notes { display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); padding:4px 2px; }
+  .memo { border-radius:3px 3px 3px 16px; padding:12px 12px 10px; font-size:14px; line-height:1.55; white-space:pre-wrap; word-break:break-word; box-shadow:0 2px 5px rgba(0,0,0,.09); transform:rotate(-.7deg); }
+  .memo:nth-child(even) { transform:rotate(.8deg); }
+  .memo b { display:block; margin-bottom:4px; }
+  .memo small { display:block; margin-top:8px; font-size:11px; opacity:.65; white-space:normal; }
+  .memo.y { background:#FFF3B0; } .memo.p { background:#FFDCE6; } .memo.g { background:#D8F2DD; } .memo.b { background:#D8EBFF; }
+  .bact { display:flex; gap:4px; margin-top:6px; }
+  .bact button { border:1px solid rgba(0,0,0,.08); background:rgba(255,255,255,.7); border-radius:5px; font-size:11px; padding:2px 8px; color:var(--text); }
+  #boardPopup .modal { text-align:left; max-width:460px; }
   .bday-banner { background:var(--pink); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:14px; color:#8a2350; }
   .search { margin-bottom:16px; max-width:320px; }
   /* 카드 */
@@ -159,6 +195,73 @@
   .modal li:last-child { border-bottom:0; }
   .modal li em { font-style:normal; color:var(--accent); font-size:12px; }
   /* 회사 */
+  /* 비품 주문 요청 */
+  @media (min-width:900px) { .cols.ord2 { grid-template-columns:minmax(300px,.8fr) minmax(0,1.6fr); } }
+  .frow { display:grid; grid-template-columns:1fr 1fr; gap:0 10px; }
+  .modal.acm { max-width:560px; text-align:left; max-height:92vh; overflow:auto; }
+  .modal.acm h2 { color:var(--navy); font-size:18px; margin:0 0 4px; }
+  .modal.rv { max-width:760px; }
+  .modal.rv img { max-width:100%; display:block; margin:0 auto; border-radius:8px; }
+  .modal.rv iframe { width:100%; height:70vh; border:1px solid var(--line); border-radius:8px; }
+  .btn.ghost { background:#fff; color:var(--navy); border:1px solid var(--line); }
+  .btn.danger { background:#fff; color:#B42318; border:1px solid #F3C7C7; }
+  .aeacct { padding:10px 12px; background:var(--bg); border-radius:8px; font-size:14px; }
+  .aeparts { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; }
+  .aeparts label { display:flex; gap:5px; align-items:center; margin:0; color:var(--text); }
+  .aeparts input { width:auto; }
+  .actbl td.r, .actbl th.r { text-align:right; font-variant-numeric:tabular-nums; }
+  .actbl tr.lock td { color:var(--sub); }
+  .actbl input, .actbl select { padding:5px 7px; font-size:12px; min-width:70px; }
+  .acgrid { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr)); }
+  .acgrid .ocard { margin:0; }
+  .acsec { margin:18px 0 8px; font-size:15px; color:var(--navy); display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .permtbl td, .permtbl th { text-align:center; }
+  .permtbl td:nth-child(-n+3), .permtbl th:nth-child(-n+3) { text-align:left; }
+  .permtbl input { width:auto; transform:scale(1.15); }
+  .bksch { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; margin:8px 0 6px; }
+  .bksch label { margin:0 4px 0 0; }
+  .bksch select { width:auto; padding:5px 8px; font-size:13px; }
+  .applicant { font-size:14px; background:var(--bg); border-radius:8px; padding:9px 12px; margin:4px 0 2px; }
+  .applicant a { margin-left:8px; font-size:12px; color:var(--navy); cursor:pointer; text-decoration:underline; }
+  .urg { display:flex; gap:8px; align-items:center; color:var(--text); font-size:14px; margin-top:14px; }
+  .urg input { width:auto; }
+  .ocard { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+  .ocard .t { display:flex; gap:8px; align-items:flex-start; }
+  .ocard .t b { flex:1; font-size:14px; line-height:1.45; word-break:break-word; }
+  .ocard .meta { font-size:12px; color:var(--sub); margin-top:6px; display:flex; flex-wrap:wrap; gap:4px 12px; }
+  .ocard .meta a { color:var(--navy); }
+  .ocard .acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; align-items:center; }
+  .ocard .acts input { width:190px; max-width:100%; padding:5px 8px; font-size:12px; }
+  .st.urgent { background:#FBE4E4; color:#B42318; }
+  .st.req { background:#FFF4D6; color:#7A5600; } .st.ord { background:#E5EEFB; color:#1F4E8C; } .st.done { background:#E3F4EA; color:#1a6b3f; }
+  /* 🔒 결제 장부 */
+  .paybar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+  .paybar select { max-width:150px; }
+  .paybar .grow { flex:1; }
+  .kpis { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi small { display:block; color:var(--sub); font-size:12px; }
+  .kpi b { display:block; font-size:20px; color:var(--navy); margin-top:4px; font-variant-numeric:tabular-nums; }
+  .kpi.warn b { color:#B42318; } .kpi.warn { border-color:#F3C7C7; background:#FFF8F8; }
+  .kpi em { font-style:normal; font-size:11px; color:var(--sub); }
+  .paygrid { display:grid; gap:14px; align-items:start; }
+  @media (min-width:1100px) { .paygrid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } }
+  .paygrid .panel { margin-bottom:0; }
+  @media (min-width:1100px) { .paygrid .span2 { grid-column:1 / -1; } }
+  .paygrid .panel .table-wrap { border:0; border-radius:0; }
+  .paygrid th, .paygrid td { padding:7px 8px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.neg { color:#B42318; font-weight:600; }
+  tr.tot td { font-weight:700; background:#F8F9FB; }
+  tr.dim td { color:var(--sub); }
+  .alerts { list-style:none; margin:0; padding:0; font-size:13px; }
+  .alerts li { padding:7px 0; border-bottom:1px solid var(--line); display:flex; gap:10px; }
+  .alerts li:last-child { border-bottom:0; }
+  .alerts em { font-style:normal; color:var(--sub); white-space:nowrap; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:5px 12px; font-size:12px; color:var(--sub); }
+  .chips button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
+  #payRows td.wrap { white-space:normal; min-width:160px; max-width:280px; }
   .subnav { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
   .subnav button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-size:13px; color:var(--sub); }
   .subnav button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
@@ -221,6 +324,7 @@
     <div class="title" id="companyName">직원 페이지</div>
     <div><span class="who" id="who"></span><button onclick="doLogout()">로그아웃</button></div>
   </div></header>
+  <div class="shell">
   <nav><div class="inner" id="nav"></div></nav>
   <main>
     <div id="tab-home" class="hidden">
@@ -233,6 +337,7 @@
         </div>
       </div>
       <div id="homeBday" class="bday-banner hidden"></div>
+      <div class="hboard" id="homeBoard"></div>
       <div class="hgrid" id="homeGrid"></div>
     </div>
     <div id="tab-company" class="hidden">
@@ -285,6 +390,16 @@
         <div id="myCard"></div>
         <p class="note" style="margin-bottom:0">정보가 바뀌었으면 관리자에게 수정을 요청해 주세요.</p>
       </div>
+      <div class="panel" id="mailPanel">
+        <h3>내 메일 주소</h3>
+        <p class="note" style="margin-top:0">직접 입력하고 저장하세요. 급여명세서 메일은 본인과 관리자만 볼 수 있어요.</p>
+        <label for="mailGoogle">구글 메일 (구글 계정)</label>
+        <input id="mailGoogle" type="email" autocomplete="email" placeholder="예: hong@gmail.com">
+        <label for="mailPayroll">급여명세서 받을 메일</label>
+        <input id="mailPayroll" type="email" autocomplete="email" placeholder="예: hong@naver.com">
+        <button class="btn" id="mailSave" onclick="saveMails()">저장</button>
+        <div class="err" id="mailMsg"></div>
+      </div>
       <div>
       <div class="panel" id="leavePanel">
         <h3>내 연차</h3>
@@ -306,7 +421,8 @@
       <div class="forms" id="formList"></div>
       <div class="panel hidden" id="formPanel">
         <h3 id="formTitle"></h3>
-        <div id="targetWrap" class="hidden"><label>대상 직원 (대리 신청)</label><select id="target"></select></div>
+        <div class="applicant" id="applicant"></div>
+        <div id="targetWrap" class="hidden"><label for="target">대신 신청할 직원</label><select id="target" onchange="renderApplicant()"></select></div>
         <div id="formFields"></div>
         <button class="btn" id="submitBtn" onclick="doSubmit()">결재 올리기</button>
         <div class="err" id="formMsg"></div>
@@ -315,6 +431,37 @@
       <div>
       <h3 class="sec">내 서류</h3>
       <div class="table-wrap"><table id="myDocs"></table></div>
+      </div>
+    </div></div>
+    <div id="tab-order" class="hidden"><div class="cols ord2">
+      <div class="side-sticky"><div class="panel">
+        <h3>비품 주문 요청하기</h3>
+        <label for="oName">상품명 *</label><input id="oName" maxlength="200" placeholder="예: 제트스트림 3색 볼펜 0.5mm 화이트">
+        <div class="frow">
+          <div><label for="oQty">개수 *</label><input id="oQty" type="number" min="1" max="9999" value="1"></div>
+          <div><label for="oUnit">규격</label><select id="oUnit"><option>ea</option><option>set</option><option>box</option><option>pack</option></select></div>
+        </div>
+        <label for="oPurpose">사용 용도 *</label>
+        <input id="oPurpose" list="oPurposeList" maxlength="100" placeholder="목록에서 고르거나 직접 입력">
+        <datalist id="oPurposeList"><option value="공용 사무용품"><option value="공용 물품"><option value="개인 사무용품"><option value="탕비 물품"><option value="탕비 물품(간식비)"></datalist>
+        <label for="oUrl">상품 링크</label><input id="oUrl" type="url" maxlength="2000" placeholder="https://www.coupang.com/...">
+        <div class="frow">
+          <div><label for="oMaker">제조사/수입사</label><input id="oMaker" maxlength="100"></div>
+          <div><label for="oPrice">예상 가격(원)</label><input id="oPrice" inputmode="numeric" maxlength="12" placeholder="예: 12570"></div>
+        </div>
+        <label for="oShop">구매처 · 메모</label><input id="oShop" maxlength="200" placeholder="예: 쿠팡">
+        <label class="urg"><input type="checkbox" id="oUrgent"> 급해요 (긴급 요청)</label>
+        <button class="btn" id="oSubmit" onclick="submitOrder()">요청 등록</button>
+        <div class="err" id="oMsg"></div>
+      </div></div>
+      <div>
+        <div class="paybar">
+          <h3 style="margin:0" id="oListTitle">내 요청</h3><span class="grow"></span>
+          <input id="oQ" placeholder="상품명·요청자 검색" oninput="renderOrders()" style="max-width:200px">
+          <button class="mini" onclick="loadOrders()">새로고침</button>
+        </div>
+        <div class="chips" id="oChips" style="margin-bottom:12px"></div>
+        <div id="oList"><p class="note">불러오는 중...</p></div>
       </div>
     </div></div>
     <div id="tab-inbox" class="hidden">
@@ -328,11 +475,56 @@
       </div>
       <div class="table-wrap"><table id="ledger"></table></div>
     </div>
+    <div id="tab-pay" class="hidden">
+      <div class="paybar">
+        <select id="payYm" onchange="loadPay(this.value)" aria-label="조회 월"></select>
+        <button class="mini" onclick="loadPay(PAY && PAY.ym)">새로고침</button>
+        <span class="grow"></span>
+        <a id="paySheet" class="mini" target="_blank" rel="noopener" style="text-decoration:none">구글 시트 열기 ↗</a>
+      </div>
+      <p class="note" style="margin-top:-6px">🔒 회계 권한이 있는 사람만 볼 수 있어요. 보기 전용 요약이며, 입력·수정은 [🔒 회계] 메뉴나 구글 시트에서 해 주세요.</p>
+      <div id="payBody"><p class="note">불러오는 중...</p></div>
+    </div>
     <div id="tab-admin" class="hidden">
-      <p class="note">관리자 전용 화면입니다. 빨간 머리글은 민감정보입니다. 수정은 구글 시트에서 해 주세요.</p>
+      <p class="note">🔒 인사정보 권한이 있는 계정에만 데이터가 전송됩니다. 빨간 머리글은 민감정보입니다. 수정은 구글 시트에서 해 주세요.</p>
       <div class="table-wrap"><table id="adminTable"></table></div>
     </div>
+    <div id="tab-acct" class="hidden">
+      <div class="paybar">
+        <div class="chips" id="acSub"></div>
+        <span class="grow"></span>
+        <button class="mini p" onclick="acOpen()">＋ 사용 등록</button>
+        <button class="mini" onclick="loadAcct()">새로고침</button>
+        <a id="acSheet" class="mini hidden" target="_blank" rel="noopener" style="text-decoration:none">구글 시트 ↗</a>
+      </div>
+      <div id="acBody"><p class="note">불러오는 중...</p></div>
+      <input type="file" id="acFileIn" accept="image/*,application/pdf" class="hidden" onchange="acAttachPicked(this)">
+    </div>
+    <div id="tab-settings" class="hidden">
+      <div class="panel">
+        <h3>👥 메뉴 권한</h3>
+        <p class="note" style="margin-top:-6px">체크한 메뉴만 보이고, 서버에서도 막혀요. 바꾼 권한은 그 직원이 <b>다시 로그인하면</b> 메뉴에 반영돼요.
+          '기본'은 계정 권한대로(관리자·이사 = 전부, 직원 = 없음)예요. 결재함과 이 설정 화면은 관리자·이사 계정에만 보여요.</p>
+        <div class="table-wrap"><table id="permTable"><tr><td>불러오는 중...</td></tr></table></div>
+        <div class="err" id="permMsg"></div>
+      </div>
+      <div class="panel" id="bkPanel">
+        <div class="paybar" style="margin-bottom:6px"><h3 style="margin:0">💾 데이터 백업 · 내보내기</h3><span class="grow"></span>
+          <button class="mini p" id="bkExport" onclick="exportAll()">전체 데이터 내보내기 (엑셀 zip)</button>
+          <button class="mini" id="bkMail" onclick="backupMailNow()">지금 백업 메일 보내기</button></div>
+        <div class="bksch">
+          <label for="bkCycle">자동 백업 주기</label>
+          <select id="bkCycle" onchange="bkToggle()"><option>끄기</option><option>매일</option><option>매주</option><option>2주마다</option><option>매월</option></select>
+          <span id="bkDayW"><select id="bkDay" aria-label="요일"><option>월</option><option>화</option><option>수</option><option>목</option><option>금</option><option>토</option><option>일</option></select>요일</span>
+          <span id="bkDateW"><select id="bkDate" aria-label="날짜"></select>일</span>
+          <select id="bkHour" aria-label="시각"></select>시
+          <button class="mini" onclick="saveBkSchedule()">주기 저장</button>
+        </div>
+        <div class="note" id="bkInfo" style="margin:4px 0 0">불러오는 중...</div>
+      </div>
+    </div>
   </main>
+  </div>
 </section>
 
 <div id="popup" class="overlay hidden" role="dialog" aria-modal="true">
@@ -345,11 +537,80 @@
   </div>
 </div>
 
+<div id="boardPopup" class="overlay hidden" role="dialog" aria-modal="true" onclick="if (event.target === this) closeBoard()">
+  <div class="modal">
+    <h2 id="bpTitle" style="color:var(--navy);font-size:18px;margin:0 0 4px">공지 쓰기</h2>
+    <label for="bpKind">종류</label>
+    <select id="bpKind" onchange="bpToggle()"><option value="공지">공지사항</option><option value="메모">보드판 메모 (청소당번·짧은 안내)</option></select>
+    <label for="bpHead" id="bpHeadLab">제목</label><input id="bpHead" maxlength="80">
+    <label for="bpBody">내용</label><textarea id="bpBody" maxlength="2000"></textarea>
+    <div id="bpImpWrap"><label style="display:flex;gap:8px;align-items:center;color:var(--text);margin-top:12px"><input type="checkbox" id="bpImp" style="width:auto"> 중요 공지 (맨 위에 고정)</label></div>
+    <div id="bpColWrap"><label for="bpColor">메모 색</label><select id="bpColor"><option>노랑</option><option>분홍</option><option>초록</option><option>하늘</option></select></div>
+    <label for="bpUntil">표시 종료일 (선택 · 이 날짜가 지나면 자동으로 숨겨져요)</label><input id="bpUntil" type="date">
+    <div class="cardbtns" style="margin-top:18px"><button class="btn" id="bpSave" onclick="saveBoardUI()">게시</button><button class="btn" style="background:#fff;color:var(--navy);border:1px solid var(--line)" onclick="closeBoard()">취소</button></div>
+    <div class="err" id="bpMsg"></div>
+  </div>
+</div>
+
+
+<div id="acPopup" class="overlay hidden" role="dialog" aria-modal="true">
+  <div class="modal acm">
+    <h2 id="aeTitle">사용 등록</h2>
+    <div class="frow">
+      <div><label for="aeDate">사용일자 *</label><input id="aeDate" type="date"></div>
+      <div><label for="aeCard">카드 *</label><select id="aeCard"></select></div>
+    </div>
+    <div class="frow">
+      <div><label for="aeUser">사용자(결제자)</label><input id="aeUser" list="acStaffList" maxlength="30"></div>
+      <div><label for="aeAmount">금액(원) *</label><input id="aeAmount" inputmode="numeric" maxlength="12" placeholder="예: 39000"></div>
+    </div>
+    <label for="aePlace">사용처(가맹점) *</label><input id="aePlace" maxlength="100" placeholder="예: 오양민돈까스">
+    <div class="frow">
+      <div><label for="aeCat">구분(용도) *</label><select id="aeCat" onchange="aeToggle()"></select></div>
+      <div><label>계정과목 (자동)</label><div class="aeacct" id="aeAcct">-</div></div>
+    </div>
+    <div class="frow">
+      <div><label for="aeDetail">세부내역</label><input id="aeDetail" maxlength="100" placeholder="예: 점심 식대"></div>
+      <div><label for="aePeople">인원수</label><input id="aePeople" type="number" min="1" max="99" value="1"></div>
+    </div>
+    <label for="aePartner">거래처·프로젝트 (선택)</label><select id="aePartner"></select>
+    <div id="aeMeal">
+      <label for="aeGroup">그룹 (선택 · 같은 날 따로 먹은 식사면 다른 값)</label><input id="aeGroup" maxlength="20" placeholder="예: 저녁">
+      <label>초과분 부담자 (1인 한도를 넘었을 때만 · 그룹의 마지막 밥값 줄에)</label><div class="aeparts" id="aeParts"></div>
+    </div>
+    <label for="aeNote">비고</label><input id="aeNote" maxlength="200">
+    <label class="urg"><input type="checkbox" id="aeReceipt"> 영수증 원본 받음</label>
+    <label for="aeFile">영수증 사진·스캔 (JPG·PNG·PDF · 사진은 자동으로 줄여서 저장)</label>
+    <input id="aeFile" type="file" accept="image/*,application/pdf" onchange="aeFileInfo()">
+    <div class="note" id="aeFileNote" style="margin:6px 0 0"></div>
+    <div class="cardbtns" style="margin-top:18px">
+      <button class="btn" id="aeSave" onclick="acSave()">저장</button>
+      <button class="btn ghost" onclick="acClosePop()">취소</button>
+      <button class="btn danger hidden" id="aeDel" onclick="acDelete()">삭제</button>
+    </div>
+    <div class="err" id="aeMsg"></div>
+  </div>
+</div>
+<datalist id="acStaffList"></datalist>
+
+<div id="rvPopup" class="overlay hidden" role="dialog" aria-modal="true" onclick="if (event.target === this) rvClose()">
+  <div class="modal acm rv">
+    <h2 id="rvTitle" style="font-size:15px"></h2>
+    <div id="rvBody"></div>
+    <div class="cardbtns" style="margin-top:12px">
+      <button class="btn" id="rvDl" disabled>⬇ 내려받기</button>
+      <button class="btn ghost" onclick="rvClose()">닫기</button>
+    </div>
+  </div>
+</div>
 <div id="cardPopup" class="overlay hidden" role="dialog" aria-modal="true" onclick="if (event.target === this) closeCard()">
   <div class="bizcard">
     <h3 id="cardTitle" style="margin:4px 0 10px;font-size:15px"></h3>
     <div id="cardBody"></div>
-    <button class="btn" style="margin-top:0" onclick="closeCard()">닫기</button>
+    <div class="cardbtns">
+      <button class="btn" id="cardDl" onclick="downloadCard()" disabled>⬇ 명함 파일 받기</button>
+      <button class="btn" style="background:#fff;color:var(--navy);border:1px solid var(--line)" onclick="closeCard()">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -401,7 +662,7 @@ async function doLogin() {
 
 function doLogout() {
   call('logout', TOKEN); TOKEN = null; DATA = null; CALDATA = {}; SELDAY = null; closeSched();
-  CUR_FORM = null; DOCS = null; PENDING_FORM = null; DOCS_LOADING = false; document.getElementById('formPanel').classList.add('hidden');
+  CUR_FORM = null; DOCS = null; PENDING_FORM = null; DOCS_LOADING = false; PAY = null; PAYF = '전체'; ORD = null; ORDF = '진행 중'; AC = null; ACV = 'list'; ACM = ''; PERMS = null; document.getElementById('oMsg').textContent = ''; document.getElementById('formPanel').classList.add('hidden');
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
@@ -413,9 +674,16 @@ function showApp(r) {
   const MGR = DATA.role === 'admin' || DATA.role === 'director';
   document.getElementById('who').textContent = r.name + '님' + ({ admin: ' (관리자)', director: ' (이사)' }[DATA.role] || '');
   ME_NAME = r.name;
-  const tabs = [['home', '홈'], ['company', '회사'], ['people', '직원 목록'], ['cal', '일정 달력'], ['docs', '서류'], ['me', '내 정보']];
-  if (MGR) tabs.push(['inbox', '결재함'], ['ledger', '서류대장'], ['admin', '전체 인사정보']);
-  document.getElementById('nav').innerHTML = tabs.map(([k, l]) => `<button data-k="${k}" onclick="tab('${k}')">${l}</button>`).join('');
+  const tabs = [['home', '홈'], ['company', '회사'], ['people', '직원 목록'], ['cal', '일정 달력'], ['docs', '서류'], ['order', '비품 주문 요청'], ['me', '내 정보']];
+  const mg = [];
+  if (MGR) mg.push(['inbox', '결재함']);
+  if (can('docs')) mg.push(['ledger', '서류대장']);
+  if (can('acct')) mg.push(['acct', '🔒 회계'], ['pay', '🔒 결제 장부']);
+  if (can('hr')) mg.push(['admin', '🔒 전체 인사정보']);
+  if (MGR) mg.push(['settings', '⚙️ 권한·백업']);
+  if (mg.length) tabs.push(['-', '관리자'], ...mg);
+  document.getElementById('nav').innerHTML = tabs.map(([k, l]) => k === '-' ? `<div class="grp">${l}</div>`
+    : `<button data-k="${k}" onclick="tab('${k}')">${l}</button>`).join('');
   CAL = new Date(DATA.today + 'T00:00:00');
   renderPeople(); renderCal(); renderMe(); renderAdmin(); renderAbout(); renderHome();
   tab('home');
@@ -447,6 +715,8 @@ function renderHome() {
   const cdOf = iso => CALDATA[iso.slice(0, 7)];
   const loading = '<p class="empty">불러오는 중...</p>';
   const C = {};
+  const mi = DATA.myInfo;
+  C.mail = mi && (!mi.google || !mi.payroll) ? hcard('✉️ 메일 주소를 입력해 주세요', hlink('me', '입력하기'), '<p class="empty">구글 메일과 급여명세서 받을 메일을 [내 정보]에서 입력해 주세요.</p>') : '';
 
   // 1) 오늘 부재·일정
   const seenEv = new Set();
@@ -506,7 +776,546 @@ function renderHome() {
   }
   C.docs = (hcard(MGR ? '결재 · 서류' : '내 서류', hlink('docs', '서류'), docBody));
 
-  document.getElementById('homeGrid').innerHTML = [[C.today, C.leave], [C.up], [C.bday, C.docs]].map(col => `<div>${col.filter(Boolean).join('')}</div>`).join('');
+  renderBoard();
+  document.getElementById('homeGrid').innerHTML = [[C.mail, C.today, C.leave], [C.up], [C.bday, C.docs]].map(col => `<div>${col.filter(Boolean).join('')}</div>`).join('');
+}
+
+/* ---------- 비품 주문 요청 (전 직원 요청 · 관리자 처리) ---------- */
+let ORD = null, ORDF = '진행 중', ORD_LOADING = false;
+async function loadOrders() {
+  if (ORD_LOADING) return;
+  ORD_LOADING = true;
+  try { ORD = await call('getOrders', TOKEN); renderOrders(); }
+  catch (e) { document.getElementById('oList').innerHTML = `<p class="err">${esc((e && e.message) || '불러오지 못했습니다.')}</p>`; }
+  finally { ORD_LOADING = false; }
+}
+function ordFilter(f) { ORDF = f; renderOrders(); }
+function renderOrders() {
+  if (!ORD) return;
+  document.getElementById('oListTitle').textContent = ORD.mgr ? '전체 요청' : '내 요청';
+  const F = { '진행 중': o => o.status !== '수령완료', '요청': o => o.status === '요청', '주문완료': o => o.status === '주문완료', '수령완료': o => o.status === '수령완료', '전체': () => true };
+  document.getElementById('oChips').innerHTML = Object.keys(F).map(k => `<button class="${k === ORDF ? 'on' : ''}" onclick="ordFilter('${k}')">${k} ${ORD.rows.filter(F[k]).length}</button>`).join('');
+  const q = document.getElementById('oQ').value.trim();
+  const list = ORD.rows.filter(F[ORDF]).filter(o => !q || [o.name, o.requester, o.purpose, o.maker].join(' ').includes(q));
+  const stCls = { 요청: 'req', 주문완료: 'ord', 수령완료: 'done' };
+  const md = s => s ? s.slice(5).replace('-', '/') : '';
+  document.getElementById('oList').innerHTML = list.length ? list.map(o => {
+    const id = `${o.row}`, k = esc(JSON.stringify(o.key));
+    let acts = '';
+    if (ORD.mgr) {
+      if (o.status === '요청') acts = `<input id="ow-${id}" placeholder="업체명/담당자 (비우면 본인)"><button class="mini p" onclick='ordAct(${o.row}, ${k}, "order")'>주문 완료</button>`;
+      else if (o.status === '주문완료') acts = `<input id="ow-${id}" placeholder="수령자 (비우면 본인)"><button class="mini p" onclick='ordAct(${o.row}, ${k}, "receive")'>수령 완료</button><button class="mini" onclick='ordAct(${o.row}, ${k}, "undo")'>주문 취소</button>`;
+      else acts = `<button class="mini" onclick='ordAct(${o.row}, ${k}, "undo")'>수령 취소</button>`;
+      if (o.status !== '요청') acts += `<button class="mini" onclick='ordAct(${o.row}, ${k}, "statement")'>거래명세서 ${o.statement ? '✓ 발급' : '미발급'}</button>`;
+    }
+    if (o.status === '요청' && (ORD.mgr || o.requester === ORD.me)) acts += `<button class="mini" onclick='ordCancel(${o.row}, ${k})'>요청 삭제</button>`;
+    return `<div class="ocard"><div class="t">${o.urgent ? '<span class="st urgent">긴급</span>' : ''}<b>${esc(o.name)}</b><span class="st ${stCls[o.status]}">${o.status}</span></div>
+      <div class="meta"><span>${esc(o.requester)} · ${md(o.reqDate)} 요청</span><span>${esc(o.qty)} ${esc(o.unit)}</span><span>${esc(o.purpose)}</span>
+        ${o.price !== '' ? `<span>${Number(o.price).toLocaleString('ko-KR')}원</span>` : ''}${o.maker ? `<span>${esc(o.maker)}</span>` : ''}${o.shop ? `<span>${esc(o.shop)}</span>` : ''}
+        ${o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">상품 링크 ↗</a>` : ''}
+        ${o.orderDate ? `<span>주문 ${md(o.orderDate)}${o.orderer ? ' · ' + esc(o.orderer) : ''}</span>` : ''}${o.recvDate ? `<span>수령 ${md(o.recvDate)}${o.receiver ? ' · ' + esc(o.receiver) : ''}</span>` : ''}</div>
+      ${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+  }).join('') : `<p class="note">${ORDF === '진행 중' ? '진행 중인 요청이 없어요.' : '해당하는 요청이 없어요.'}</p>`;
+}
+async function submitOrder() {
+  const g = id => document.getElementById(id).value.trim(), msg = document.getElementById('oMsg'), btn = document.getElementById('oSubmit');
+  const item = { name: g('oName'), qty: g('oQty'), unit: g('oUnit'), purpose: g('oPurpose'), url: g('oUrl'), maker: g('oMaker'), price: g('oPrice').replace(/[^0-9]/g, ''), shop: g('oShop'), urgent: document.getElementById('oUrgent').checked };
+  if (!item.name) { msg.textContent = '상품명을 입력해 주세요.'; return; }
+  if (!(Number(item.qty) > 0)) { msg.textContent = '개수를 입력해 주세요.'; return; }
+  if (!item.purpose) { msg.textContent = '사용 용도를 입력해 주세요.'; return; }
+  if (item.url && !/^https?:\/\/\S+$/i.test(item.url)) { msg.textContent = '링크는 http:// 또는 https:// 로 시작해야 해요.'; return; }
+  btn.disabled = true; btn.textContent = '등록 중...'; msg.textContent = '';
+  try {
+    ORD = await call('addOrder', TOKEN, item); ORDF = '진행 중'; renderOrders();
+    ['oName', 'oUrl', 'oMaker', 'oPrice', 'oShop'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('oQty').value = 1; document.getElementById('oUrgent').checked = false;
+    msg.textContent = ''; msg.insertAdjacentHTML('beforeend', '<span style="color:#1a6b3f">요청했어요. 관리자가 확인 후 주문합니다.</span>');
+  } catch (e) { msg.textContent = (e && e.message) || '등록하지 못했습니다.'; }
+  finally { btn.disabled = false; btn.textContent = '요청 등록'; }
+}
+async function ordAct(row, key, action) {
+  const w = document.getElementById('ow-' + row);
+  if (action === 'undo' && !confirm('처리 상태를 한 단계 되돌릴까요?')) return;
+  try { ORD = await call('updateOrder', TOKEN, row, key, action, { who: w ? w.value.trim() : '' }); renderOrders(); }
+  catch (e) { alert((e && e.message) || '처리하지 못했습니다.'); }
+}
+async function ordCancel(row, key) {
+  if (!confirm('이 요청을 삭제할까요?')) return;
+  try { ORD = await call('cancelOrder', TOKEN, row, key); renderOrders(); }
+  catch (e) { alert((e && e.message) || '삭제하지 못했습니다.'); }
+}
+
+/* ---------- 💾 데이터 백업 · 내보내기 (관리자·이사) ---------- */
+function renderBackupInfo(b) {
+  const el = document.getElementById('bkInfo');
+  if (!b) { el.textContent = ''; return; }
+  fillBkSchedule(b.schedule);
+  el.innerHTML = `자동 백업: ${!b.on ? '<span class="st no">아직 시작 안 됨</span> <small>시트 메뉴 [직원관리 → 자동 백업 켜기 (처음 1회)]를 한 번 실행해 주세요.</small>' : b.schedule.cycle === '끄기' ? '<span class="st x">꺼짐</span>' : '<span class="st ok">' + esc(b.scheduleText) + '</span>'}
+    <br>받는 메일: <b>${esc(b.to)}</b> <small>(설정 탭 '백업메일'에서 변경)</small>
+    <br>마지막 백업: ${esc(b.last || '아직 없음')}${b.error ? `<br><span class="st no">최근 오류</span> ${esc(b.error)}` : ''}
+    <br><small>백업에는 직원관리시트·결제장부 엑셀과 승인된 서류 PDF가 함께 들어가요. 내보낸 파일에는 주민번호·계좌 등 민감정보가 들어 있어요. 공용 PC에 남기지 말고 안전한 곳에 보관해 주세요.</small>`;
+}
+function bkToggle() {
+  const c = document.getElementById('bkCycle').value;
+  document.getElementById('bkDayW').classList.toggle('hidden', !['매주', '2주마다'].includes(c));
+  document.getElementById('bkDateW').classList.toggle('hidden', c !== '매월');
+  document.getElementById('bkHour').disabled = c === '끄기';
+}
+function fillBkSchedule(s) {
+  const d = document.getElementById('bkDate'), h = document.getElementById('bkHour');
+  if (!d.options.length) d.innerHTML = Array.from({ length: 28 }, (_, i) => `<option>${i + 1}</option>`).join('');
+  if (!h.options.length) h.innerHTML = Array.from({ length: 24 }, (_, i) => `<option>${i}</option>`).join('');
+  if (s) { document.getElementById('bkCycle').value = s.cycle; document.getElementById('bkDay').value = s.day; d.value = String(s.date); h.value = String(s.hour); }
+  bkToggle();
+}
+async function saveBkSchedule() {
+  const g = id => document.getElementById(id).value;
+  try { const b = await call('saveBackupSchedule', TOKEN, { cycle: g('bkCycle'), day: g('bkDay'), date: g('bkDate'), hour: g('bkHour') }); renderBackupInfo(b); alert('저장했어요: ' + b.scheduleText); }
+  catch (e) { alert((e && e.message) || '저장하지 못했습니다.'); }
+}
+async function loadBackupInfo() {
+  try { renderBackupInfo(await call('getBackupInfo', TOKEN)); }
+  catch (e) { document.getElementById('bkInfo').textContent = (e && e.message) || '백업 정보를 불러오지 못했습니다.'; }
+}
+async function exportAll() {
+  const btn = document.getElementById('bkExport'), t = btn.textContent;
+  btn.disabled = true; btn.textContent = '파일 만드는 중... (10~30초)';
+  try {
+    const f = await call('exportData', TOKEN);
+    const bin = atob(f.data), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([arr], { type: f.mime || 'application/zip' }));
+    a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { alert((e && e.message) || '내보내기에 실패했습니다.'); }
+  finally { btn.disabled = false; btn.textContent = t; }
+}
+async function backupMailNow() {
+  if (!confirm('설정된 백업 메일 주소로 지금 백업 파일을 보낼까요?')) return;
+  const btn = document.getElementById('bkMail'), t = btn.textContent;
+  btn.disabled = true; btn.textContent = '보내는 중...';
+  try { renderBackupInfo(await call('backupNow', TOKEN)); alert('백업 메일을 보냈어요.'); }
+  catch (e) { alert((e && e.message) || '백업 메일을 보내지 못했습니다.'); }
+  finally { btn.disabled = false; btn.textContent = t; }
+}
+
+/* ---------- ⚙️ 메뉴 권한 (관리자·이사) ---------- */
+let PERMS = null;
+const ROLE_KO = { 관리자: '관리자', 이사: '이사', 직원: '직원' };
+async function loadPerms() {
+  try { PERMS = await call('getPerms', TOKEN); renderPerms(); }
+  catch (e) { document.getElementById('permTable').innerHTML = `<tr><td class="err">${esc((e && e.message) || '불러오지 못했습니다.')}</td></tr>`; }
+}
+function renderPerms() {
+  const P = PERMS; if (!P) return;
+  const keys = Object.keys(P.keys);
+  document.getElementById('permTable').className = 'permtbl';
+  document.getElementById('permTable').innerHTML = '<tr><th>사번</th><th>이름</th><th>계정</th>' + keys.map(k => `<th>${esc(P.keys[k])}</th>`).join('') + '<th>상태</th></tr>' +
+    P.rows.map(r => `<tr><td>${esc(r.empNo)}</td><td>${esc(r.name)}${r.empNo === P.me ? ' (나)' : ''}</td><td>${esc(ROLE_KO[r.role] || r.role)}</td>` +
+      keys.map(k => `<td><input type="checkbox" aria-label="${esc(r.name)} ${esc(P.keys[k])}" ${r.perms.includes(k) ? 'checked' : ''} onchange="savePerm('${esc(r.empNo)}')" data-emp="${esc(r.empNo)}" data-k="${k}"></td>`).join('') +
+      `<td>${r.custom ? `<span class="st w">개별 설정</span> <button class="mini" onclick="savePerm('${esc(r.empNo)}', true)">기본으로</button>` : '<span class="st x">기본</span>'}</td></tr>`).join('');
+}
+async function savePerm(empNo, reset) {
+  const msg = document.getElementById('permMsg'); msg.textContent = '';
+  const keys = reset ? null : [...document.querySelectorAll(`#permTable input[data-emp="${empNo}"]`)].filter(i => i.checked).map(i => i.dataset.k);
+  document.querySelectorAll('#permTable input').forEach(i => i.disabled = true);
+  try { PERMS = await call('savePerms', TOKEN, empNo, keys); renderPerms(); msg.style.color = '#1a6b3f'; msg.textContent = '저장했어요. 해당 직원이 다시 로그인하면 메뉴에 반영돼요.'; }
+  catch (e) { msg.style.color = ''; msg.textContent = (e && e.message) || '저장하지 못했습니다.'; renderPerms(); }
+}
+
+/* ---------- 🔒 회계 (메뉴권한 '회계') ---------- */
+let AC = null, ACV = 'list', ACM = '', ACQ = '', ACPF = '전체', AC_LOADING = false, AEDIT = null, AC_PICK = null, ACMD = {};
+const AC_MS = {
+  cards: { title: '💳 법인카드', cols: [['카드명', 't'], ['구분', ['법인카드', '체크·이체', '선결제']], ['카드사', 't'], ['끝4자리', 't'], ['사용자', 't'], ['월한도', 't'], ['상태', ['사용', '정지']], ['비고', 't']] },
+  cats: { title: '🏷️ 용도 · 계정과목', cols: [['용도', 't'], ['계정과목', 't'], ['1인한도(원)', 't'], ['설명', 't'], ['사용', ['사용', '중지']]] },
+  partners: { title: '🏥 거래처 · 프로젝트', cols: [['코드', 't'], ['이름', 't'], ['구분', ['병원', '업체', '프로젝트', '기타']], ['담당자', 't'], ['상태', ['사용', '종료']], ['비고', 't']] }
+};
+const acYm = d => d.slice(0, 7), acYmKo = m => `${m.slice(0, 4)}년 ${Number(m.slice(5))}월`;
+const acLocked = d => !!(AC && AC.closed && acYm(d) <= AC.closed);
+const acPrepaid = () => new Set((AC.master.cards || []).filter(c => c['구분'] === '선결제').map(c => String(c['카드명'])));
+const acEv = r => r.file ? ['ok', '스캔 보관'] : r.receipt ? ['w', '원본만'] : ['no', '미제출'];
+const acKey = r => `${r.row}, ${esc(JSON.stringify(r.sig))}`;
+async function loadAcct() {
+  if (AC_LOADING) return;
+  AC_LOADING = true;
+  if (!AC) document.getElementById('acBody').innerHTML = '<p class="note">불러오는 중...</p>';
+  try { acSet(await call('getAcct', TOKEN)); }
+  catch (e) { document.getElementById('acBody').innerHTML = `<p class="err">${esc((e && e.message) || '회계 장부를 불러오지 못했습니다.')}</p>`; }
+  finally { AC_LOADING = false; }
+}
+function acSet(d) {
+  AC = d; ACMD = {};
+  const months = acMonths();
+  if (!ACM || !months.includes(ACM)) ACM = months[0];
+  const sh = document.getElementById('acSheet'); sh.href = AC.url || '#'; sh.classList.toggle('hidden', !AC.url);
+  document.getElementById('acStaffList').innerHTML = AC.staff.map(n => `<option value="${esc(n)}">`).join('');
+  renderAcct();
+}
+function acMonths() {
+  const s = new Set(AC.rows.map(r => acYm(r.date))); s.add(AC.today.slice(0, 7));
+  return [...s].sort().reverse();
+}
+function acView(v) { ACV = v; renderAcct(); }
+function renderAcct() {
+  if (!AC) return;
+  const pend = AC.rows.filter(r => !r.file).length;
+  const V = [['list', '사용내역'], ['pend', `미증빙 ${pend}`], ['folder', '증빙철'], ['close', '월마감'], ['master', '기준정보']];
+  document.getElementById('acSub').innerHTML = V.map(([k, l]) => `<button class="${k === ACV ? 'on' : ''}" onclick="acView('${k}')">${l}</button>`).join('');
+  const f = { list: acListHtml, pend: acPendHtml, folder: acFolderHtml, close: acCloseHtml, master: acMasterHtml }[ACV];
+  document.getElementById('acBody').innerHTML = f();
+}
+const acMonthSel = (fn) => `<select onchange="ACM=this.value;${fn}" aria-label="조회 월" style="max-width:150px">${acMonths().map(m => `<option value="${m}"${m === ACM ? ' selected' : ''}>${acYmKo(m)}${acLocked(m + '-01') ? ' 🔒' : ''}</option>`).join('')}</select>`;
+function acRowsTable(rows, opt) {
+  if (!rows.length) return `<p class="empty">${opt && opt.empty || '내역이 없어요.'}</p>`;
+  return `<div class="table-wrap"><table class="actbl"><tr><th>사용일</th><th>카드</th><th>사용자</th><th>사용처</th><th>구분 · 계정과목</th><th class="r">금액</th><th>증빙</th><th></th></tr>` +
+    rows.map(r => {
+      const [c, l] = acEv(r), lk = acLocked(r.date);
+      return `<tr class="${lk ? 'lock' : ''}"><td>${esc(r.date.slice(5).replace('-', '/'))}${opt && opt.year ? `<small> ${r.date.slice(0, 4)}</small>` : ''}</td><td>${esc(r.card)}</td><td>${esc(r.user)}</td>
+        <td>${esc(r.place)}${r.detail ? `<small style="color:var(--sub)"> · ${esc(r.detail)}</small>` : ''}${r.alert ? ` <span class="st no">${esc(r.alert.replace('⚠️ ', ''))}</span>` : ''}</td>
+        <td>${esc(r.cat)}<small style="color:var(--sub)"> · ${esc(r.acct || '-')}</small></td><td class="r">${won(r.amount)}</td>
+        <td><span class="st ${c}">${l}</span> ${r.file ? `<button class="mini" onclick='acView1(${acKey(r)})'>보기</button>` : ''}<button class="mini${r.file ? '' : ' p'}" onclick='acPick(${acKey(r)})'>${r.file ? '교체' : '＋ 첨부'}</button></td>
+        <td>${lk ? '🔒' : `<button class="mini" onclick="acOpen(${r.row})">수정</button>`}</td></tr>`;
+    }).join('') + '</table></div>';
+}
+function acListHtml() {
+  const rows = AC.rows.filter(r => acYm(r.date) === ACM).filter(r => !ACQ || [r.place, r.user, r.card, r.cat, r.detail, r.note, r.partner].join(' ').includes(ACQ))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.row - a.row);
+  const pre = acPrepaid(), real = rows.filter(r => !pre.has(r.card));
+  const sum = real.reduce((p, r) => p + r.amount, 0), noScan = rows.filter(r => !r.file).length, noPaper = rows.filter(r => !r.file && !r.receipt).length;
+  const byAcct = {}; real.forEach(r => byAcct[r.acct || '미지정'] = (byAcct[r.acct || '미지정'] || 0) + r.amount);
+  const kpi = (l, v, sub, w) => `<div class="kpi${w ? ' warn' : ''}"><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  return `<div class="paybar">${acMonthSel('renderAcct()')}<input placeholder="사용처·사용자·구분 검색" value="${esc(ACQ)}" oninput="ACQ=this.value;acListRefresh()" style="max-width:220px">
+      <span class="note" style="margin:0">${acLocked(ACM + '-01') ? '🔒 마감된 달이에요 (증빙 첨부만 가능)' : ''}</span></div>
+    <div class="kpis">${kpi('실결제 합계', won(sum) + '원', `${real.length}건 · 선결제 제외`)}${Object.entries(byAcct).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => kpi(k, won(v) + '원')).join('')}
+      ${kpi('스캔 안 된 영수증', noScan + '건', noPaper ? `원본도 없음 ${noPaper}건` : '', noScan > 0)}</div>
+    <div id="acListRows">${acRowsTable(rows, { empty: '이 달에 등록된 사용내역이 없어요. [＋ 사용 등록]으로 추가하세요.' })}</div>`;
+}
+function acListRefresh() {
+  const el = document.getElementById('acListRows'); if (!el) return;
+  const rows = AC.rows.filter(r => acYm(r.date) === ACM).filter(r => !ACQ || [r.place, r.user, r.card, r.cat, r.detail, r.note, r.partner].join(' ').includes(ACQ))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.row - a.row);
+  el.innerHTML = acRowsTable(rows, { empty: '검색 결과가 없어요.' });
+}
+function acPendHtml() {
+  const all = AC.rows.filter(r => !r.file);
+  const F = { 전체: () => true, '원본도 없음': r => !r.receipt, '원본만 있음 (스캔 필요)': r => r.receipt };
+  const rows = all.filter(F[ACPF]).sort((a, b) => b.date.localeCompare(a.date));
+  return `<p class="note" style="margin-top:0">영수증 원본을 휴대폰으로 찍거나 스캔한 뒤 <b>[＋ 첨부]</b>를 누르세요. 감열지 영수증은 몇 년 지나면 글씨가 사라지니, 받은 달 안에 올려 두는 게 좋아요.</p>
+    <div class="chips" style="margin-bottom:12px">${Object.keys(F).map(k => `<button class="${k === ACPF ? 'on' : ''}" onclick="ACPF='${k}';renderAcct()">${k} ${all.filter(F[k]).length}</button>`).join('')}</div>
+    ${acRowsTable(rows, { year: true, empty: '모든 내역에 증빙이 보관돼 있어요 👍' })}`;
+}
+function acKeepUntil(ym) { return `${Number(ym.slice(0, 4)) + AC.keepYears}-12-31`; }
+function acFolderHtml() {
+  const months = acMonths();
+  const rows = AC.rows.filter(r => acYm(r.date) === ACM && r.file).sort((a, b) => a.date.localeCompare(b.date));
+  const stat = months.map(m => { const rs = AC.rows.filter(r => acYm(r.date) === m); return { m, n: rs.length, scan: rs.filter(r => r.file).length, until: acKeepUntil(m) }; }).filter(x => x.n);
+  const expired = stat.filter(x => x.until < AC.today);
+  return `<div class="paybar">${acMonthSel('renderAcct()')}<span class="note" style="margin:0">보관 기한 ${acKeepUntil(ACM)}까지 (설정 '증빙보관년수' ${AC.keepYears}년)</span><span class="grow"></span>
+      <button class="mini p" id="acZip" onclick="acZip()">이 달 증빙 zip 받기 (엑셀 목록 포함)</button></div>
+    ${rows.length ? `<div class="acgrid">${rows.map(r => `<div class="ocard"><div class="t"><b>${esc(r.place)}</b></div>
+        <div class="meta"><span>${esc(r.date.slice(5).replace('-', '/'))}</span><span>${won(r.amount)}원</span><span>${esc(r.acct || r.cat)}</span></div>
+        <div class="acts"><button class="mini" onclick='acView1(${acKey(r)})'>보기</button></div></div>`).join('')}</div>`
+      : '<p class="empty">이 달에 보관된 증빙이 없어요.</p>'}
+    <h3 class="acsec">월별 보관 현황</h3>
+    <div class="table-wrap"><table class="actbl"><tr><th>월</th><th class="r">내역</th><th class="r">스캔 보관</th><th class="r">미증빙</th><th>보관 기한</th><th>상태</th></tr>
+      ${stat.map(x => `<tr><td><a style="cursor:pointer;color:var(--navy)" onclick="ACM='${x.m}';renderAcct()">${acYmKo(x.m)}</a></td><td class="r">${x.n}</td><td class="r">${x.scan}</td><td class="r">${x.n - x.scan}</td><td>${x.until}</td>
+        <td>${x.until < AC.today ? '<span class="st no">보관기한 지남 · 폐기 검토</span>' : x.n - x.scan ? '<span class="st w">미증빙 있음</span>' : '<span class="st ok">완료</span>'}</td></tr>`).join('')}</table></div>
+    ${expired.length ? '' : '<p class="note">보관 기한이 지난 달이 생기면 여기 빨간색으로 표시돼요. 폐기는 세무사 확인 후 드라이브에서 직접 해 주세요.</p>'}`;
+}
+function acCloseHtml() {
+  const cur = AC.today.slice(0, 7);
+  const months = acMonths().filter(m => m < cur);
+  const next = months.filter(m => !AC.closed || m > AC.closed).sort()[0];
+  return `<p class="note" style="margin-top:0">마감한 달은 사이트에서 등록·수정·삭제가 잠겨요 (영수증 스캔 첨부는 계속 가능). 지금: <b>${AC.closed ? acYmKo(AC.closed) + '까지 마감' : '마감한 달 없음'}</b></p>
+    <div class="table-wrap"><table class="actbl"><tr><th>월</th><th class="r">건수</th><th class="r">실결제 합계</th><th class="r">미증빙</th><th>상태</th><th></th></tr>
+    ${months.map(m => { const pre = acPrepaid(), rs = AC.rows.filter(r => acYm(r.date) === m), miss = rs.filter(r => !r.file).length, lk = AC.closed && m <= AC.closed;
+      return `<tr><td>${acYmKo(m)}</td><td class="r">${rs.length}</td><td class="r">${won(rs.filter(r => !pre.has(r.card)).reduce((p, r) => p + r.amount, 0))}</td><td class="r">${miss}</td>
+        <td>${lk ? '<span class="st x">🔒 마감</span>' : '<span class="st ok">열림</span>'}</td>
+        <td>${m === next ? `<button class="mini p" onclick="acCloseMonth('${m}', ${miss})">마감하기</button>` : ''}${lk && m === AC.closed ? `<button class="mini" onclick="acReopen()">마감 취소</button>` : ''}</td></tr>`; }).join('')}</table></div>`;
+}
+async function acCloseMonth(m, miss) {
+  if (!confirm(`${acYmKo(m)}을(를) 마감할까요?${miss ? `\n\n⚠️ 아직 증빙이 없는 내역이 ${miss}건 있어요. (마감 후에도 첨부는 가능)` : ''}\n마감하면 이 달 내역은 사이트에서 고칠 수 없어요.`)) return;
+  try { acSet(await call('setAcctClose', TOKEN, m)); } catch (e) { alert((e && e.message) || '마감하지 못했습니다.'); }
+}
+async function acReopen() {
+  const prev = acMonths().filter(m => m < AC.closed).sort().reverse()[0] || '';
+  if (!confirm(`${acYmKo(AC.closed)} 마감을 취소할까요?`)) return;
+  try { acSet(await call('setAcctClose', TOKEN, prev)); } catch (e) { alert((e && e.message) || '바꾸지 못했습니다.'); }
+}
+function acMasterHtml() {
+  return `<p class="note" style="margin-top:0">여기서 바꾼 목록이 사용 등록 화면과 구글 시트 드롭다운에 함께 쓰여요. 이미 쓴 카드명·용도 이름을 바꾸면 예전 내역과 연결이 끊기니, 안 쓰는 건 지우지 말고 '정지·중지'로 두세요.</p>` +
+    Object.keys(AC_MS).map(k => {
+      const M = AC_MS[k], rows = ACMD[k] || (ACMD[k] = (AC.master[k] || []).map(o => Object.assign({}, o)));
+      return `<h3 class="acsec">${M.title}<span class="grow"></span><button class="mini" onclick="acMAdd('${k}')">＋ 줄 추가</button><button class="mini p" onclick="acMSave('${k}')">저장</button></h3>
+        ${k === 'cats' ? '<p class="note" style="margin:-4px 0 8px">계정과목은 기본값이에요. 세무사님과 한 번 맞춰 보세요. 밥값 1인 한도 계산은 시트 수식(15,000원) 기준이라 여기 숫자는 안내용이에요.</p>' : ''}
+        <div class="table-wrap"><table class="actbl"><tr>${M.cols.map(c => `<th>${esc(c[0])}</th>`).join('')}<th></th></tr>
+        ${rows.map((o, i) => `<tr>${M.cols.map(([c, t]) => `<td>${Array.isArray(t)
+          ? `<select onchange="ACMD.${k}[${i}]['${c}']=this.value">${['', ...t].map(v => `<option${String(o[c] || '') === v ? ' selected' : ''}>${v}</option>`).join('')}</select>`
+          : `<input value="${esc(o[c] == null ? '' : o[c])}" oninput="ACMD.${k}[${i}]['${c}']=this.value">`}</td>`).join('')}
+          <td><button class="mini" title="줄 삭제" onclick="ACMD.${k}.splice(${i},1);renderAcct()">✕</button></td></tr>`).join('')}</table></div>`;
+    }).join('');
+}
+function acMAdd(k) { const o = {}; AC_MS[k].cols.forEach(([c, t]) => o[c] = Array.isArray(t) ? t[0] : ''); (ACMD[k] = ACMD[k] || []).push(o); renderAcct(); }
+async function acMSave(k) {
+  try { const keep = Object.assign({}, ACMD); delete keep[k]; acSet(await call('saveAcctMaster', TOKEN, k, ACMD[k] || [])); Object.assign(ACMD, keep); renderAcct(); alert('저장했어요.'); }
+  catch (e) { alert((e && e.message) || '저장하지 못했습니다.'); }
+}
+
+/* 사용 등록 / 수정 */
+function acOpen(row) {
+  if (!AC) return;
+  const r = row ? AC.rows.find(x => x.row === row) : null;
+  AEDIT = r;
+  const M = AC.master, opt = (arr, cur) => arr.map(v => `<option${v === cur ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  const cards = M.cards.filter(c => c['상태'] !== '정지' || (r && r.card === c['카드명'])).map(c => String(c['카드명']));
+  const cats = M.cats.filter(c => c['사용'] !== '중지' || (r && r.cat === c['용도'])).map(c => String(c['용도']));
+  if (r && r.card && !cards.includes(r.card)) cards.push(r.card);
+  if (r && r.cat && !cats.includes(r.cat)) cats.push(r.cat);
+  const parts = M.partners.filter(p => p['상태'] !== '종료' || (r && r.partner === p['이름'])).map(p => String(p['이름']));
+  document.getElementById('aeTitle').textContent = r ? '사용내역 수정' : '사용 등록';
+  document.getElementById('aeCard').innerHTML = '<option value="">선택</option>' + opt(cards, r ? r.card : '');
+  document.getElementById('aeCat').innerHTML = '<option value="">선택</option>' + opt(cats, r ? r.cat : '');
+  document.getElementById('aePartner').innerHTML = '<option value="">(없음)</option>' + opt(parts, r ? r.partner : '');
+  const v = (id, x) => document.getElementById(id).value = x == null ? '' : x;
+  v('aeDate', r ? r.date : AC.today); v('aeUser', r ? r.user : ''); v('aeAmount', r ? r.amount : ''); v('aePlace', r ? r.place : '');
+  v('aeDetail', r ? r.detail : ''); v('aePeople', r ? r.people || 1 : 1); v('aeGroup', r ? r.group : ''); v('aeNote', r ? r.note : '');
+  document.getElementById('aeReceipt').checked = !!(r && r.receipt);
+  document.getElementById('aeFile').value = '';
+  document.getElementById('aeParts').innerHTML = AC.staff.map(n => `<label><input type="checkbox" value="${esc(n)}"${r && r.parts.includes(n) ? ' checked' : ''}>${esc(n)}</label>`).join('');
+  document.getElementById('aeDel').classList.toggle('hidden', !r);
+  document.getElementById('aeMsg').textContent = '';
+  aeFileInfo(); aeToggle();
+  document.getElementById('acPopup').classList.remove('hidden');
+}
+function acClosePop() { document.getElementById('acPopup').classList.add('hidden'); AEDIT = null; }
+function aeToggle() {
+  const cat = document.getElementById('aeCat').value, c = AC.master.cats.find(x => String(x['용도']) === cat);
+  document.getElementById('aeAcct').textContent = c ? (c['계정과목'] || '미지정') : '-';
+  document.getElementById('aeMeal').classList.toggle('hidden', cat !== '밥값');
+}
+function aeFileInfo() {
+  const f = document.getElementById('aeFile').files[0], r = AEDIT;
+  document.getElementById('aeFileNote').textContent = f ? `선택됨: ${f.name} (${Math.round(f.size / 1024)}KB)` + (r && r.file ? ' · 저장하면 기존 증빙을 교체해요' : '')
+    : r && r.file ? '📎 증빙이 이미 보관돼 있어요. 바꾸려면 새 파일을 고르세요.' : '';
+}
+async function acPrepFile(f) {
+  const b64 = blob => new Promise((res, rej) => { const rd = new FileReader(); rd.onload = () => res(String(rd.result).split(',')[1]); rd.onerror = rej; rd.readAsDataURL(blob); });
+  if (f.type === 'application/pdf') {
+    if (f.size > 8 * 1024 * 1024) throw new Error('PDF는 8MB 이하만 올릴 수 있어요.');
+    return { name: f.name, mime: f.type, data: await b64(f) };
+  }
+  if (!/^image\//.test(f.type)) throw new Error('사진(JPG·PNG) 또는 PDF만 올릴 수 있어요.');
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('사진을 읽지 못했어요. JPG나 PNG로 다시 저장해서 올려 주세요.')); i.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+    return { name: f.name.replace(/\.\w+$/, '') + '.jpg', mime: 'image/jpeg', data: await b64(blob) };
+  } finally { URL.revokeObjectURL(url); }
+}
+async function acSave() {
+  const g = id => document.getElementById(id).value.trim(), msg = document.getElementById('aeMsg'), btn = document.getElementById('aeSave');
+  msg.textContent = '';
+  const e = { date: g('aeDate'), card: g('aeCard'), user: g('aeUser'), place: g('aePlace'), cat: g('aeCat'), detail: g('aeDetail'), people: g('aePeople'),
+    amount: g('aeAmount').replace(/[^0-9-]/g, ''), partner: g('aePartner'), group: g('aeGroup'), note: g('aeNote'), receipt: document.getElementById('aeReceipt').checked,
+    parts: e_parts() };
+  if (!e.date) return msg.textContent = '사용일자를 입력해 주세요.';
+  if (!e.card) return msg.textContent = '카드를 골라 주세요.';
+  if (!e.place) return msg.textContent = '사용처를 입력해 주세요.';
+  if (!e.cat) return msg.textContent = '구분(용도)을 골라 주세요.';
+  if (!e.amount || !Number(e.amount)) return msg.textContent = '금액을 숫자로 입력해 주세요.';
+  if (acLocked(e.date)) return msg.textContent = `${acYmKo(acYm(e.date))}은(는) 마감된 달이에요.`;
+  if (e.cat !== '밥값') { e.parts = []; e.group = ''; }
+  if (AEDIT) { e.row = AEDIT.row; e.sig = AEDIT.sig; }
+  btn.disabled = true; btn.textContent = '저장 중...';
+  try {
+    const f = document.getElementById('aeFile').files[0];
+    if (f) e.file = await acPrepFile(f);
+    acSet(await call('saveAcctEntry', TOKEN, e));
+    ACM = acYm(e.date); renderAcct(); acClosePop();
+  } catch (err) { msg.textContent = (err && err.message) || '저장하지 못했습니다.'; }
+  finally { btn.disabled = false; btn.textContent = '저장'; }
+}
+const e_parts = () => [...document.querySelectorAll('#aeParts input:checked')].map(i => i.value);
+async function acDelete() {
+  const r = AEDIT; if (!r) return;
+  if (!confirm(`${r.date} ${r.place} ${won(r.amount)}원 내역을 삭제할까요?\n(구글 시트에서 그 줄이 지워져요. 증빙 파일은 드라이브에 남겨 둬요.)`)) return;
+  try { acSet(await call('deleteAcctEntry', TOKEN, r.row, r.sig)); acClosePop(); }
+  catch (e) { document.getElementById('aeMsg').textContent = (e && e.message) || '삭제하지 못했습니다.'; }
+}
+function acPick(row, sig) { AC_PICK = { row, sig }; const i = document.getElementById('acFileIn'); i.value = ''; i.click(); }
+async function acAttachPicked(inp) {
+  const f = inp.files[0], p = AC_PICK; if (!f || !p) return;
+  document.getElementById('acBody').style.opacity = .5;
+  try { acSet(await call('attachReceipt', TOKEN, p.row, p.sig, await acPrepFile(f))); }
+  catch (e) { alert((e && e.message) || '첨부하지 못했습니다.'); }
+  finally { document.getElementById('acBody').style.opacity = ''; AC_PICK = null; inp.value = ''; }
+}
+const acBytes = b64 => { const bin = atob(b64), a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; };
+let RV_URL = null;
+async function acView1(row, sig) {
+  const r = AC.rows.find(x => x.row === row);
+  document.getElementById('rvTitle').textContent = r ? `${r.date} · ${r.place} · ${won(r.amount)}원` : '증빙';
+  document.getElementById('rvBody').innerHTML = '<p class="note">불러오는 중...</p>';
+  const dl = document.getElementById('rvDl'); dl.disabled = true;
+  document.getElementById('rvPopup').classList.remove('hidden');
+  try {
+    const f = await call('getReceipt', TOKEN, row, sig);
+    if (RV_URL) URL.revokeObjectURL(RV_URL);
+    RV_URL = URL.createObjectURL(new Blob([acBytes(f.data)], { type: f.mime }));
+    document.getElementById('rvBody').innerHTML = /pdf/.test(f.mime) ? `<iframe src="${RV_URL}" title="증빙 PDF"></iframe>` : `<img src="${RV_URL}" alt="영수증">`;
+    dl.disabled = false;
+    dl.onclick = () => { const a = document.createElement('a'); a.href = RV_URL; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); };
+  } catch (e) { document.getElementById('rvBody').innerHTML = `<p class="err">${esc((e && e.message) || '불러오지 못했습니다.')}</p>`; }
+}
+function rvClose() { document.getElementById('rvPopup').classList.add('hidden'); document.getElementById('rvBody').innerHTML = ''; }
+async function acZip() {
+  const btn = document.getElementById('acZip'), t = btn.textContent;
+  btn.disabled = true; btn.textContent = '파일 만드는 중...';
+  try {
+    const f = await call('exportReceipts', TOKEN, ACM);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([acBytes(f.data)], { type: f.mime })); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { alert((e && e.message) || '내려받지 못했습니다.'); }
+  finally { btn.disabled = false; btn.textContent = t; }
+}
+
+/* ---------- 🔒 결제 장부 (관리자·이사 전용 · 보기 전용) ---------- */
+let PAY = null, PAYF = '전체', PAY_LOADING = false;
+const won = v => (Number(v) || 0).toLocaleString('ko-KR');
+async function loadPay(ym) {
+  if (PAY_LOADING) return;
+  PAY_LOADING = true;
+  const body = document.getElementById('payBody');
+  if (!PAY) body.innerHTML = '<p class="note">불러오는 중...</p>';
+  try { PAY = await call('getLedger', TOKEN, ym || ''); renderPay(); }
+  catch (e) { body.innerHTML = `<p class="err">${esc((e && e.message) || '결제 장부를 불러오지 못했습니다.')}</p>`; }
+  finally { PAY_LOADING = false; }
+}
+function payFilter(f) { PAYF = f; renderPayRows(); }
+function renderPay() {
+  const P = PAY; if (!P) return;
+  document.getElementById('payYm').innerHTML = P.months.map(m => `<option value="${esc(m)}"${m === P.ym ? ' selected' : ''}>${esc(m.replace('-', '년 '))}월</option>`).join('');
+  const sh = document.getElementById('paySheet'); sh.href = P.url || '#'; sh.classList.toggle('hidden', !P.url);
+  const T = P.totals;
+  const cafe = P.prepaid.find(x => x.kind.includes('카페')) || {}, ticket = P.prepaid.find(x => x.kind.includes('식권')) || {};
+  const warn = s => /⚠️|필요/.test(s || '');
+  const kpi = (label, val, sub, w) => `<div class="kpi${w ? ' warn' : ''}"><small>${label}</small><b>${val}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  const kpis = kpi('법카 실결제 합계', won(T.real) + '원', `${T.count}건`) + kpi('밥값', won(T.meal) + '원') + kpi('공용물품', won(T.supply) + '원') +
+    (T.other ? kpi('기타 (외근·회식 등)', won(T.other) + '원') : '') +
+    kpi('미해결 초과금액', won(T.unresolved) + '원', T.unresolved ? '참여자 선택 필요' : '없음', T.unresolved > 0) +
+    kpi('영수증 미첨부', T.noReceipt + '건', '', T.noReceipt > 0) +
+    kpi('카페 선결제 잔액', esc(cafe.balance || '-') + '원', esc(cafe.status || ''), warn(cafe.status)) +
+    kpi('남은 식권', esc(ticket.tickets || '-') + (ticket.tickets ? '장' : ''), esc(ticket.status || ''), warn(ticket.status));
+
+  const cardRows = P.cards.filter(c => c.total || !c.prepaid);
+  const cards = `<table><tr><th>카드사</th><th class="num">밥값</th><th class="num">공용물품</th><th class="num">기타</th><th class="num">합계</th></tr>` +
+    cardRows.map(c => `<tr class="${c.prepaid ? 'dim' : ''}"><td>${esc(c.card)}${c.prepaid ? ' <small>(선결제 사용·합계 제외)</small>' : ''}</td><td class="num">${won(c.meal)}</td><td class="num">${won(c.supply)}</td><td class="num">${won(c.other)}</td><td class="num">${won(c.total)}</td></tr>`).join('') +
+    `<tr class="tot"><td>실결제 합계</td><td class="num">${won(T.meal)}</td><td class="num">${won(T.supply)}</td><td class="num">${won(T.other)}</td><td class="num">${won(T.real)}</td></tr></table>`;
+
+  const sn = P.snacks;
+  const snacks = `<table><tr><th>사원</th><th class="num">직접구매</th><th class="num">카페음료</th><th class="num">초과분담</th><th class="num">사용</th><th class="num">예산</th><th class="num">잔액</th></tr>` +
+    (sn.length ? sn.map(s => `<tr><td>${esc(s.name)}</td><td class="num">${won(s.direct)}</td><td class="num">${won(s.cafe)}</td><td class="num">${won(s.share)}</td><td class="num">${won(s.used)}</td><td class="num">${won(s.budget)}</td><td class="num${s.left < 0 ? ' neg' : ''}">${won(s.left)}</td></tr>`).join('') +
+      `<tr class="tot"><td>합계</td><td class="num">${won(sn.reduce((a, s) => a + s.direct, 0))}</td><td class="num">${won(sn.reduce((a, s) => a + s.cafe, 0))}</td><td class="num">${won(sn.reduce((a, s) => a + s.share, 0))}</td><td class="num">${won(sn.reduce((a, s) => a + s.used, 0))}</td><td class="num">${won(sn.reduce((a, s) => a + s.budget, 0))}</td><td class="num">${won(sn.reduce((a, s) => a + s.left, 0))}</td></tr>`
+      : '<tr><td colspan="7" class="note">이 달 간식비 내역이 없습니다.</td></tr>') + '</table>';
+
+  const alerts = P.alerts.length ? `<ul class="alerts">${P.alerts.map(a => `<li><em>${esc(a.date.slice(5).replace('-', '/'))}</em><span>${esc(a.place)} — ${esc(a.text)}</span></li>`).join('')}</ul>` : '<p class="note">확인이 필요한 항목이 없어요.</p>';
+  const pre = `<table><tr><th>구분</th><th class="num">충전 합계</th><th class="num">사용 합계</th><th class="num">잔액</th><th class="num">남은 식권</th><th>상태</th></tr>` +
+    P.prepaid.map(x => `<tr><td>${esc(x.kind)}</td><td class="num">${esc(x.charged)}</td><td class="num">${esc(x.used)}</td><td class="num">${esc(x.balance)}</td><td class="num">${esc(x.tickets)}</td><td>${warn(x.status) ? `<span class="st no">${esc(x.status)}</span>` : `<span class="st ok">${esc(x.status || '-')}</span>`}</td></tr>`).join('') + '</table>' +
+    (P.cafe.length ? `<h3 style="margin:16px 0 8px;font-size:14px">카페 직원별 이용 (이 달)</h3><table><tr><th>사원</th><th class="num">식후커피</th><th class="num">개인음료</th><th class="num">건수</th></tr>${P.cafe.map(c => `<tr><td>${esc(c.name)}</td><td class="num">${won(c.after)}</td><td class="num">${won(c.personal)}</td><td class="num">${c.count}</td></tr>`).join('')}</table>` : '<p class="note">이 달 카페 이용 기록이 없습니다.</p>') +
+    '<p class="note">잔액은 전체 기간 누적입니다.</p>';
+
+  document.getElementById('payBody').innerHTML = `<div class="kpis">${kpis}</div>
+    <div class="paygrid">
+      <div class="panel"><h3>카드사별 결제</h3><div class="table-wrap">${cards}</div></div>
+      <div class="panel"><h3>확인 필요 ${P.alerts.length ? `<span class="st no">${P.alerts.length}</span>` : ''}</h3>${alerts}</div>
+      <div class="panel span2"><h3>간식비 현황 <small style="font-weight:400;color:var(--sub)">· 1인 월 ${won(30000)}원</small></h3><div class="table-wrap">${snacks}</div></div>
+      <div class="panel span2"><h3>선결제 (카페 · 식권)</h3><div class="table-wrap">${pre}</div></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <div class="paybar" style="margin-bottom:10px"><h3 style="margin:0">법카 사용내역</h3><span class="grow"></span>
+        <input id="payQ" placeholder="사용자·사용처·내역 검색" oninput="renderPayRows()" style="max-width:220px"></div>
+      <div class="chips" id="payChips" style="margin-bottom:10px"></div>
+      <div class="table-wrap" style="max-height:560px"><table id="payRows"></table></div>
+    </div>
+    ${P.snackRows.length ? `<div class="panel"><h3>간식비 직접구매 내역</h3><div class="table-wrap"><table><tr><th>구매일자</th><th>구매자</th><th>품목</th><th class="num">개수</th><th class="num">금액</th><th>비고</th></tr>${P.snackRows.map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.name)}</td><td>${esc(r.item)}</td><td class="num">${r.qty}</td><td class="num">${won(r.amount)}</td><td>${esc(r.note)}</td></tr>`).join('')}</table></div></div>` : ''}`;
+  renderPayRows();
+}
+function renderPayRows() {
+  if (!PAY) return;
+  const F = { '전체': () => true, '밥값': r => r.cat === '밥값', '공용물품': r => r.cat === '공용물품', '기타': r => r.cat !== '밥값' && r.cat !== '공용물품', '영수증 미첨부': r => !r.receipt, '초과·알림': r => (r.remain != null && r.remain < 0) || r.alert };
+  const q = ((document.getElementById('payQ') || {}).value || '').trim();
+  document.getElementById('payChips').innerHTML = Object.keys(F).map(k => `<button class="${k === PAYF ? 'on' : ''}" onclick="payFilter('${k}')">${k} ${PAY.rows.filter(F[k]).length}</button>`).join('');
+  const rows = PAY.rows.filter(F[PAYF] || F['전체']).filter(r => !q || [r.user, r.place, r.detail, r.note, r.card, r.parts.join(' ')].join(' ').includes(q));
+  document.getElementById('payRows').innerHTML = '<tr><th>날짜</th><th>카드</th><th>사용자</th><th>사용처</th><th>구분 · 내역</th><th class="num">인원</th><th class="num">금액</th><th class="num">잔액/초과</th><th>영수증</th><th>비고 · 알림</th></tr>' +
+    (rows.length ? rows.map(r => `<tr><td>${esc(r.date.slice(5).replace('-', '/'))}</td><td>${esc(r.card)}</td><td>${esc(r.user)}</td><td>${esc(r.place)}</td><td>${esc(r.cat)}${r.detail ? ' · ' + esc(r.detail) : ''}${r.group ? ` <small>(${esc(r.group)})</small>` : ''}</td>
+      <td class="num">${r.people || ''}</td><td class="num">${won(r.amount)}</td><td class="num${r.remain != null && r.remain < 0 ? ' neg' : ''}">${r.remain == null ? '' : won(r.remain)}</td>
+      <td>${r.receipt ? '<span class="st ok">첨부</span>' : '<span class="st no">미첨부</span>'}</td>
+      <td class="wrap">${esc(r.note)}${r.parts.length ? `<br><small>분담: ${esc(r.parts.join(', '))}${r.share ? ' · 1인 ' + won(r.share) + '원' : ''}</small>` : ''}${r.alert ? `<br><span class="st no">${esc(r.alert)}</span>` : ''}</td></tr>`).join('')
+      : '<tr><td colspan="10" class="note">해당하는 내역이 없습니다.</td></tr>');
+}
+
+/* ---------- 홈: 공지사항 · 보드판 (작성·수정·삭제는 관리자만) ---------- */
+const BCOL = { 노랑: 'y', 분홍: 'p', 초록: 'g', 하늘: 'b' };
+let BEDIT = null;
+const can = k => !!DATA && (DATA.perms || []).includes(k);
+const isMgr = () => can('board');
+function renderBoard() {
+  const el = document.getElementById('homeBoard');
+  if (!el || !DATA) return;
+  const items = DATA.board || [], MGR = isMgr();
+  const notices = items.filter(i => i.kind === '공지'), memos = items.filter(i => i.kind === '메모');
+  const act = it => MGR ? `<span class="bact"><button onclick="openBoard('${esc(it.id)}')">수정</button><button onclick="delBoard('${esc(it.id)}')">삭제</button></span>` : '';
+  const add = (kind, text) => MGR ? `<a onclick="openBoard(null, '${kind}')">＋ ${text}</a>` : '';
+  const nHtml = notices.length ? notices.map((n, i) => `<details class="notice"${i === 0 ? ' open' : ''}>
+      <summary>${n.important ? '<span class="imp">중요</span>' : ''}<span>${esc(n.title)}</span><span class="by">${esc(n.author)} · ${esc(n.at.slice(5, 10).replace('-', '/'))}</span></summary>
+      ${n.body ? `<div class="body">${esc(n.body)}</div>` : ''}${act(n)}</details>`).join('')
+    : '<p class="empty">등록된 공지가 없어요.</p>';
+  const mHtml = memos.length ? `<div class="notes">${memos.map(m => `<div class="memo ${BCOL[m.color] || 'y'}">${m.title ? `<b>${esc(m.title)}</b>` : ''}${esc(m.body)}<small>${esc(m.author)} · ${esc(m.at.slice(5, 10).replace('-', '/'))}${m.until ? ` · ~${esc(m.until.slice(5).replace('-', '/'))}` : ''}</small>${act(m)}</div>`).join('')}</div>`
+    : `<p class="empty">${MGR ? '청소당번, 짧은 안내 등을 메모로 붙여 두세요.' : '붙어 있는 메모가 없어요.'}</p>`;
+  el.innerHTML = hcard('📢 공지사항', add('공지', '공지 쓰기'), nHtml) + hcard('📌 보드판', add('메모', '메모 붙이기'), mHtml);
+}
+function bpToggle() {
+  const memo = document.getElementById('bpKind').value === '메모';
+  document.getElementById('bpImpWrap').classList.toggle('hidden', memo);
+  document.getElementById('bpColWrap').classList.toggle('hidden', !memo);
+  document.getElementById('bpHeadLab').textContent = memo ? '제목 (선택)' : '제목';
+}
+function openBoard(id, kind) {
+  if (!isMgr()) return;
+  const it = id ? (DATA.board || []).find(x => x.id === id) : null;
+  BEDIT = it ? it.id : null;
+  const k = it ? it.kind : (kind || '공지');
+  document.getElementById('bpTitle').textContent = it ? '글 수정' : (k === '메모' ? '보드판에 메모 붙이기' : '공지 쓰기');
+  document.getElementById('bpKind').value = k;
+  document.getElementById('bpHead').value = it ? it.title : '';
+  document.getElementById('bpBody').value = it ? it.body : '';
+  document.getElementById('bpImp').checked = !!(it && it.important);
+  document.getElementById('bpColor').value = it ? it.color : '노랑';
+  document.getElementById('bpUntil').value = it ? it.until : '';
+  document.getElementById('bpMsg').textContent = '';
+  bpToggle();
+  document.getElementById('boardPopup').classList.remove('hidden');
+  document.getElementById(k === '메모' ? 'bpBody' : 'bpHead').focus();
+}
+function closeBoard() { document.getElementById('boardPopup').classList.add('hidden'); BEDIT = null; }
+async function saveBoardUI() {
+  const g = id => document.getElementById(id).value.trim(), msg = document.getElementById('bpMsg'), btn = document.getElementById('bpSave');
+  const item = { id: BEDIT, kind: g('bpKind'), title: g('bpHead'), body: g('bpBody'), important: document.getElementById('bpImp').checked, color: g('bpColor'), until: g('bpUntil') };
+  if (item.kind === '공지' && !item.title) { msg.textContent = '공지 제목을 입력해 주세요.'; return; }
+  if (!item.title && !item.body) { msg.textContent = '내용을 입력해 주세요.'; return; }
+  btn.disabled = true; btn.textContent = '저장 중...'; msg.textContent = '';
+  try { DATA.board = await call('saveBoard', TOKEN, item); closeBoard(); renderBoard(); }
+  catch (e) { msg.textContent = (e && e.message) || '저장하지 못했습니다.'; }
+  finally { btn.disabled = false; btn.textContent = '게시'; }
+}
+async function delBoard(id) {
+  if (!confirm('이 글을 삭제할까요?')) return;
+  try { DATA.board = await call('deleteBoard', TOKEN, id); renderBoard(); }
+  catch (e) { alert((e && e.message) || '삭제하지 못했습니다.'); }
 }
 
 function goSched() { tab('cal'); openSched(); }
@@ -551,10 +1360,14 @@ function renderAbout() {
   sub('overview');
 }
 
-const TABS = ['home', 'company', 'people', 'cal', 'docs', 'me', 'inbox', 'ledger', 'admin'];
+const TABS = ['home', 'company', 'people', 'cal', 'docs', 'order', 'me', 'inbox', 'ledger', 'acct', 'pay', 'admin', 'settings'];
 function tab(k) {
   TABS.forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== k));
   if (['docs', 'inbox', 'ledger'].includes(k)) loadDocs();
+  if (k === 'pay') loadPay(PAY && PAY.ym);
+  if (k === 'order') loadOrders();
+  if (k === 'settings') { loadBackupInfo(); loadPerms(); }
+  if (k === 'acct') loadAcct();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
 }
 
@@ -585,17 +1398,33 @@ function personCard(p) {
       </div></div>`;
 }
 
+let CARD = null; // { src, name }
 async function showCard(no, name) {
-  const box = document.getElementById('cardPopup'), body = document.getElementById('cardBody');
+  const box = document.getElementById('cardPopup'), body = document.getElementById('cardBody'), dl = document.getElementById('cardDl');
   document.getElementById('cardTitle').textContent = name + ' 명함';
   body.innerHTML = '<p class="note">불러오는 중...</p>';
+  CARD = null; dl.disabled = true;
   box.classList.remove('hidden');
   try {
     const src = await call('getBizCard', TOKEN, no);
+    if (!/^data:image\//.test(String(src))) throw new Error('명함 이미지를 읽지 못했습니다.');
     body.innerHTML = `<img src="${src}" alt="${esc(name)} 명함">`;
+    CARD = { src, name }; dl.disabled = false;
   } catch (e) { body.innerHTML = `<p class="err">${esc((e && e.message) || '명함을 불러오지 못했습니다.')}</p>`; }
 }
-function closeCard() { document.getElementById('cardPopup').classList.add('hidden'); document.getElementById('cardBody').innerHTML = ''; }
+function downloadCard() {
+  if (!CARD) return;
+  const [head, b64] = CARD.src.split(','), mime = (head.match(/^data:([^;]+)/) || [])[1] || 'image/png';
+  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' })[mime] || 'png';
+  const bin = /;base64$/.test(head) ? atob(b64) : unescape(encodeURIComponent(decodeURIComponent(b64))), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([arr], { type: mime }));
+  a.download = `${CARD.name}_명함.${ext}`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function closeCard() { document.getElementById('cardPopup').classList.add('hidden'); document.getElementById('cardBody').innerHTML = ''; CARD = null; }
 
 /* ---------- 일정 달력: 생일 + 휴가·휴무(승인분) + 직접 입력 일정 ---------- */
 let CALDATA = {}, SELDAY = null;
@@ -703,6 +1532,9 @@ function renderMe() {
   const mine = DATA.people.find(p => String(p.fields['사번']).toUpperCase() === String(DATA.me || '').toUpperCase());
   document.getElementById('profilePanel').classList.toggle('hidden', !mine);
   document.getElementById('myCard').innerHTML = mine ? personCard(mine) : '';
+  const mi = DATA.myInfo;
+  document.getElementById('mailPanel').classList.toggle('hidden', !mi);
+  if (mi) { document.getElementById('mailGoogle').value = mi.google || ''; document.getElementById('mailPayroll').value = mi.payroll || ''; }
   const lv = DATA.myLeave;
   document.getElementById('leavePanel').classList.toggle('hidden', !lv);
   if (!lv) return;
@@ -716,11 +1548,31 @@ function renderMe() {
 }
 
 function renderAdmin() {
-  if (DATA.role !== 'admin' && DATA.role !== 'director') return;
+  if (!DATA.adminHeaders) return;
   const H = DATA.adminHeaders;
   document.getElementById('adminTable').innerHTML =
     '<tr>' + H.map(h => `<th class="${SENS.includes(h) ? 'sens' : ''}">${esc(h)}</th>`).join('') + '</tr>' +
     DATA.people.map(p => '<tr>' + H.map(h => `<td>${esc(p.fields[h])}</td>`).join('') + '</tr>').join('');
+}
+
+async function saveMails() {
+  const msg = document.getElementById('mailMsg'), btn = document.getElementById('mailSave');
+  const g = document.getElementById('mailGoogle').value.trim(), p = document.getElementById('mailPayroll').value.trim();
+  const ok = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  msg.style.color = ''; msg.textContent = '';
+  if (!ok(g)) { msg.textContent = '구글 메일 주소를 정확히 입력해 주세요.'; return; }
+  if (!ok(p)) { msg.textContent = '급여명세서 받을 메일 주소를 정확히 입력해 주세요.'; return; }
+  btn.disabled = true; btn.textContent = '저장 중...';
+  try {
+    const r = await call('updateMyEmails', TOKEN, g, p);
+    DATA.myInfo = { google: r.google, payroll: r.payroll };
+    const mine = DATA.people.find(x => String(x.fields['사번']).toUpperCase() === String(DATA.me || '').toUpperCase());
+    if (mine && '구글계정(개인)' in mine.fields) mine.fields['구글계정(개인)'] = r.google;
+    if (mine && '급여명세서메일' in mine.fields) mine.fields['급여명세서메일'] = r.payroll;
+    renderMe(); renderPeople(); renderHome();
+    msg.style.color = '#1a7f4b'; msg.textContent = '저장했습니다.';
+  } catch (e) { msg.textContent = (e && e.message) || '저장하지 못했습니다.'; }
+  finally { btn.disabled = false; btn.textContent = '저장'; }
 }
 
 async function doChangePin() {
@@ -777,10 +1629,13 @@ function pickForm(i) {
   document.getElementById('formPanel').classList.remove('hidden');
   document.getElementById('formTitle').textContent = CUR_FORM.name;
   document.getElementById('formMsg').textContent = '';
-  const tw = document.getElementById('targetWrap');
-  tw.classList.toggle('hidden', !DOCS.staff);
-  if (DOCS.staff) document.getElementById('target').innerHTML = `<option value="">본인</option>` +
-    DOCS.staff.map(s => `<option value="${esc(s.empNo)}">${esc(s.name)} (${esc(s.empNo)})${s.retired ? ' · 퇴사' : ''}</option>`).join('');
+  // 신청자: 로그인한 본인으로 자동. 관리자·이사만 [다른 직원 대신 신청]으로 바꿀 수 있음
+  const tw = document.getElementById('targetWrap'), sel = document.getElementById('target');
+  tw.classList.add('hidden');
+  if (DOCS.staff) sel.innerHTML = `<option value="">본인 (${esc(ME_NAME)})</option>` +
+    DOCS.staff.filter(s => s.empNo !== DATA.me).map(s => `<option value="${esc(s.empNo)}">${esc(s.name)} (${esc(s.empNo)})${s.retired ? ' · 퇴사' : ''}</option>`).join('');
+  sel.value = '';
+  renderApplicant();
   document.getElementById('formFields').innerHTML = CUR_FORM.fields.map((f, j) => {
     const id = 'ff' + j, lab = `<label for="${id}">${esc(f.name)}</label>`;
     if (f.type === 'select') return lab + `<select id="${id}"><option value="">선택</option>${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
@@ -788,6 +1643,19 @@ function pickForm(i) {
     return lab + `<input id="${id}" type="${f.type === 'date' ? 'date' : f.type === 'number' ? 'number' : 'text'}">`;
   }).join('');
   document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderApplicant() {
+  const sel = document.getElementById('target'), tw = document.getElementById('targetWrap');
+  const other = DOCS.staff && sel.value ? DOCS.staff.find(s => s.empNo === sel.value) : null;
+  const open = !tw.classList.contains('hidden');
+  document.getElementById('applicant').innerHTML = `신청자 <b>${esc(other ? other.name : ME_NAME)}</b>${other ? ' <span class="st w">대리 신청</span>' : ' (본인)'}` +
+    (DOCS.staff ? ` <a onclick="toggleTarget()">${open ? '본인으로 되돌리기' : '다른 직원 대신 신청'}</a>` : '');
+}
+function toggleTarget() {
+  const tw = document.getElementById('targetWrap'), open = tw.classList.toggle('hidden') === false;
+  if (!open) document.getElementById('target').value = '';
+  renderApplicant();
 }
 
 async function doSubmit() {
@@ -886,7 +1754,16 @@ const Mock = (() => {
     { no: 'H004', name: '박세나', k: '정규직', en: ['PARK', 'Sena'], tel: '010-0000-0004', g: 'sena.example@gmail.com', card: 'N-004', bd: md(plus(-6)), age: 29, ok: true },
   ];
   const pins = { H001: ['1111', 'staff'], H002: ['2222', 'staff'], H099: ['9999', 'admin'], H100: ['8888', 'director'] };
-  let me = null, seen = false;
+  let me = null, seen = false, ORDERS_ = null, BKS = { cycle: "매주", day: "금", date: 1, hour: 18 };
+  let ACCT_ = null, ACCLOSE_ = "", PERM_ = {};
+  const ACM_ = { cards: [{ 카드명: "우리", 구분: "법인카드", 카드사: "우리카드", 상태: "사용" }, { 카드명: "우리2", 구분: "법인카드", 카드사: "우리카드", 상태: "사용" }, { 카드명: "비씨", 구분: "법인카드", 카드사: "비씨카드", 상태: "사용" }, { 카드명: "선결제-식권", 구분: "선결제", 상태: "사용" }],
+    cats: [["밥값", "복리후생비"], ["회식", "복리후생비"], ["공용물품", "소모품비"], ["교통(택시 등)", "여비교통비"], ["거래처미팅", "기업업무추진비"], ["기타", "기타"]].map(([a, b]) => ({ 용도: a, 계정과목: b, 사용: "사용" })), partners: [{ 코드: "P01", 이름: "OO병원", 구분: "병원", 상태: "사용" }] };
+  const myPerms = () => PERM_[me.no] || (me.role === "staff" ? [] : ["acct", "hr", "docs", "board", "order"]);
+  const MAILS = { google: '', payroll: '' };
+  let BOARD = [{ id: 'B1', kind: '공지', title: '12월 송년회 안내', body: '12월 26일(금) 저녁 7시, 강남역 근처에서 송년회를 진행합니다.\n참석 여부를 24일까지 알려 주세요.', important: true, color: '노랑', until: '', author: '유혜연', at: today + ' 09:10' },
+    { id: 'B2', kind: '공지', title: '사무실 와이파이 비밀번호 변경', body: '새 비밀번호는 탕비실 게시판을 확인해 주세요.', important: false, color: '노랑', until: '', author: '김나은', at: today + ' 08:30' },
+    { id: 'B3', kind: '메모', title: '이번 주 청소당번', body: '월·화 김하나\n수·목 홍길동\n금 박세나', important: false, color: '노랑', until: '', author: '김나은', at: today + ' 08:00' },
+    { id: 'B4', kind: '메모', title: '', body: '택배는 1층 보관함에 있어요 📦', important: false, color: '하늘', until: '', author: '김나은', at: today + ' 08:05' }];
   const iso_ = x => x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate());
   const SCHED = [{ id: 'E1', start: iso_(plus(1)), end: iso_(plus(1)), time: '14:00~16:00', empNo: 'H002', name: '김하나', kind: '미팅', title: '병원 미팅', place: '강남' },
     { id: 'E2', start: iso_(plus(3)), end: iso_(plus(5)), time: '', empNo: 'H001', name: '홍길동', kind: '출장', title: '부산 박람회', place: '' }];
@@ -913,9 +1790,9 @@ const Mock = (() => {
     },
     async getData() {
       const admin = me.role !== 'staff';
-      return { company: '하임글로벌', role: me.role, me: me.no, today, myLeave: { 구분: '월차 (1년 미만)', 발생: 10, 사용: 9, 잔여: 1, 기간: '2026-01-19 ~ 2027-01-18', 다음발생일: '2026-12-19', 다음발생: '월차 +1',
+      return { company: '하임글로벌', role: me.role, me: me.no, perms: myPerms(), today, myLeave: { 구분: '월차 (1년 미만)', 발생: 10, 사용: 9, 잔여: 1, 기간: '2026-01-19 ~ 2027-01-18', 다음발생일: '2026-12-19', 다음발생: '월차 +1',
           내역: [{ 날짜: '2026-08-31', 구분: '월차', 일수: 1 }, { 날짜: '2026-07-20', 구분: '월차', 일수: 1 }, { 날짜: '2026-07-17', 구분: '반차', 일수: 0.5 }] },
-        adminHeaders: admin ? H : null,
+        adminHeaders: myPerms().includes('hr') ? H : null, myInfo: { google: MAILS.google, payroll: MAILS.payroll }, board: BOARD.slice(),
         about: { overview: [{ k: '회사명', v: '하임글로벌 (HEIM GLOBAL)' }, { k: '설립일', v: '2024년 6월 24일 개업' }, { k: '회사 소개', v: '(회사 소개 문구를 입력하세요)' }],
           vision: [{ k: '비전', v: '(비전을 입력하세요)' }, { k: '핵심가치', v: '고객 중심\n데이터 기반\n글로벌 협업' }],
           org: [{ name: '대표이사 | CEO', items: [], parent: '' }, { name: '부대표·총괄 | COO', items: [], parent: '대표이사' },
@@ -927,6 +1804,83 @@ const Mock = (() => {
           fields: admin ? { 사번: p.no, 성함: p.name, 구분: p.k, 부서: '경영지원팀', 직위: p.no === 'H001' ? '실장' : '사원', '영문(성)': p.en[0], '영문(이름)': p.en[1], 생년월일: '19xx-' + p.bd, 주민번호: '(예시)******-*******', 연락처: p.tel, '구글계정(개인)': p.g, 공개동의: p.ok ? 'Y' : 'N', 입사일: '2024-01-02', '계좌명(은행)': '(예시)국민', 계좌번호: '(예시)000-00-0000', '명찰/명함 연번': p.card, 잔여연차: 12 }
             : { 사번: p.no, 성함: p.name, 구분: p.k, 부서: '경영지원팀', 직위: p.no === 'H001' ? '실장' : '사원', '영문(성)': p.en[0], '영문(이름)': p.en[1], 연락처: p.ok ? p.tel : '', '구글계정(개인)': p.ok ? p.g : '', '명찰/명함 연번': p.card } })) };
     },
+    async getPerms() {
+      if (me.role === 'staff') throw new Error('권한 설정은 관리자·이사만 할 수 있습니다.');
+      const K = { acct: '회계', hr: '인사정보', docs: '서류대장', board: '공지작성', order: '주문처리' };
+      const rows = [['H001', '홍길동', '직원'], ['H002', '김하나', '직원'], ['H099', '관리자', '관리자'], ['H100', '이사', '이사']].map(([n, nm, r]) => ({ empNo: n, name: nm, role: r, custom: !!PERM_[n], perms: PERM_[n] || (r === '직원' ? [] : Object.keys(K)) }));
+      return { keys: K, rows, me: me.no };
+    },
+    async savePerms(no, keys) { if (keys == null) delete PERM_[no]; else PERM_[no] = keys; return this.getPerms(); },
+    async getAcct() {
+      if (!myPerms().includes('acct')) throw new Error('회계 메뉴를 볼 권한이 없습니다.');
+      if (!ACCT_) {
+        const ym = today.slice(0, 7), [y, m] = ym.split('-').map(Number), pv = new Date(y, m - 2, 1), pym = pv.getFullYear() + '-' + pad(pv.getMonth() + 1);
+        const mk = (row, date, card, user, place, cat, detail, people, amount, receipt, file) => ({ row, date, card, user, place, cat, acct: ({ 밥값: '복리후생비', 공용물품: '소모품비', '교통(택시 등)': '여비교통비', 거래처미팅: '기업업무추진비' })[cat] || '기타', detail, people, amount, receipt, file, group: '', note: '', parts: [], over: 0, alert: '', partner: '', by: '김나은', at: date + ' 18:00', sig: date + '|' + amount + '|' + place });
+        ACCT_ = [mk(15, pym + '-03', '우리', '김나은', '오양민돈까스', '밥값', '점심 식대', 3, 39000, true, 'f1'), mk(16, pym + '-11', '비씨', '김나은', '쿠팡', '공용물품', '복사용지', 1, 24900, true, ''),
+          mk(17, pym + '-20', '우리', '유혜연', '카카오T', '교통(택시 등)', '병원 미팅 이동', 1, 12300, false, ''), mk(18, ym + '-02', '우리', '김나은', '마녀김밥', '밥값', '점심 식대', 3, 40900, true, 'f2'),
+          mk(19, ym + '-05', '우리2', '오수지', '초선과 여포', '거래처미팅', 'OO병원 미팅', 4, 98000, true, ''), mk(20, ym + '-09', '선결제-식권', '김나은', '구내식당', '밥값', '식권', 1, 7000, false, '')];
+      }
+      return { rows: ACCT_.slice(), staff: ['김나은', '유혜연', '오수지', '박예지'], closed: ACCLOSE_, keepYears: 10, url: 'https://docs.google.com/', today, me: '관리자',
+        master: { cards: ACM_.cards.slice(), cats: ACM_.cats.slice(), partners: ACM_.partners.slice() } };
+    },
+    async saveAcctEntry(e) {
+      const o = Object.assign({}, e, { amount: Number(e.amount), people: Number(e.people) || 1, acct: (ACM_.cats.find(c => c['용도'] === e.cat) || {})['계정과목'] || '미지정', over: 0, alert: '', by: '관리자', at: today });
+      o.sig = o.date + '|' + o.amount + '|' + o.place; o.file = e.file ? 'new' : '';
+      if (e.row) { const i = ACCT_.findIndex(x => x.row === e.row); if (ACCT_[i].sig !== e.sig) throw new Error('그 사이 장부가 바뀌었습니다.'); o.file = o.file || ACCT_[i].file; o.receipt = o.receipt || !!o.file; ACCT_[i] = Object.assign(ACCT_[i], o); }
+      else { o.row = 100 + ACCT_.length; o.receipt = o.receipt || !!o.file; ACCT_.push(o); }
+      return this.getAcct();
+    },
+    async attachReceipt(row) { const r = ACCT_.find(x => x.row === row); r.file = 'att'; r.receipt = true; return this.getAcct(); },
+    async deleteAcctEntry(row) { ACCT_ = ACCT_.filter(x => x.row !== row); return this.getAcct(); },
+    async getReceipt() { return { name: 'receipt.png', mime: 'image/svg+xml', data: btoa('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420"><rect width="300" height="420" fill="#fafafa" stroke="#ccc"/><text x="30" y="60" font-size="22">RECEIPT (preview)</text></svg>'), url: '#' }; },
+    async saveAcctMaster(k, rows) { ACM_[k] = rows.filter(r => Object.values(r).some(v => String(v).trim())); return this.getAcct(); },
+    async setAcctClose(ym) { ACCLOSE_ = ym; return this.getAcct(); },
+    async exportReceipts(ym) { return { name: '하임글로벌_증빙_' + ym + '.zip', mime: 'application/zip', data: btoa('preview'), count: 2 }; },
+    async getBackupInfo() { if (me.role === 'staff') throw new Error('관리자만 볼 수 있습니다.'); return { on: true, to: 'backup@example.com', schedule: BKS, scheduleText: BKS.cycle + ' ' + BKS.day + '요일 ' + BKS.hour + '시', last: today + ' 18:03 · 자동 · backup@example.com · PDF 3개', error: '' }; },
+    async saveBackupSchedule(s) { BKS = { cycle: s.cycle, day: s.day, date: Number(s.date), hour: Number(s.hour) }; return this.getBackupInfo(); },
+    async exportData() { if (me.role === 'staff') throw new Error('데이터 내보내기는 관리자만 할 수 있습니다.'); return { name: '하임글로벌_백업_미리보기.zip', mime: 'application/zip', data: btoa('preview') }; },
+    async backupNow() { const b = await this.getBackupInfo(); b.last = today + ' 12:00 · 관리자 (사이트에서 수동) · backup@example.com · PDF 3개'; return b; },
+    async getOrders() {
+      const nm = me.role === 'staff' ? '김하나' : '관리자', mgr = me.role !== 'staff';
+      if (!ORDERS_) ORDERS_ = [
+        { row: 60, key: 'k60', name: '제트스트림 3색 볼펜 0.5mm 화이트', urgent: false, requester: '김하나', reqDate: today, maker: '미쓰비시', unit: 'ea', qty: 4, url: 'https://example.com/pen', purpose: '공용 사무용품', price: 14700, shop: '쿠팡', orderDate: '', orderer: '', orderNote: '', receiver: '', recvDate: '', statement: false, status: '요청' },
+        { row: 59, key: 'k59', name: '무선 버티컬 마우스', urgent: true, requester: '홍길동', reqDate: today.slice(0, 8) + '02', maker: '', unit: 'ea', qty: 1, url: '', purpose: '개인 사무용품', price: 24890, shop: '쿠팡', orderDate: today.slice(0, 8) + '03', orderer: '관리자', orderNote: '', receiver: '', recvDate: '', statement: false, status: '주문완료' },
+        { row: 58, key: 'k58', name: '종이컵 380ml 300개입', urgent: false, requester: '김하나', reqDate: '2026-11-20', maker: '탐사', unit: 'pack', qty: 1, url: '', purpose: '공용 물품', price: 17990, shop: '쿠팡', orderDate: '2026-11-21', orderer: '관리자', orderNote: '', receiver: '박세나', recvDate: '2026-11-22', statement: true, status: '수령완료' }];
+      return { rows: ORDERS_.filter(o => mgr || o.requester === nm), mgr, me: nm };
+    },
+    async addOrder(it) { const nm = me.role === 'staff' ? '김하나' : '관리자'; ORDERS_.unshift(Object.assign({ row: 100 + ORDERS_.length, key: 'k' + Date.now(), requester: nm, reqDate: today, orderDate: '', orderer: '', receiver: '', recvDate: '', statement: false, status: '요청' }, it, { qty: Number(it.qty), price: it.price === '' ? '' : Number(it.price) })); return this.getOrders(); },
+    async cancelOrder(row) { ORDERS_ = ORDERS_.filter(o => o.row !== row); return this.getOrders(); },
+    async updateOrder(row, key, action, info) {
+      if (me.role === 'staff') throw new Error('주문 처리는 관리자만 할 수 있습니다.');
+      const o = ORDERS_.find(x => x.row === row), who = (info && info.who) || '관리자';
+      if (action === 'order') Object.assign(o, { orderDate: today, orderer: who, status: '주문완료' });
+      else if (action === 'receive') Object.assign(o, { receiver: who, recvDate: today, status: '수령완료' });
+      else if (action === 'statement') o.statement = !o.statement;
+      else if (action === 'undo') { if (o.recvDate) Object.assign(o, { receiver: '', recvDate: '', status: '주문완료' }); else Object.assign(o, { orderDate: '', orderer: '', status: '요청' }); }
+      return this.getOrders();
+    },
+    async getLedger(ym) {
+      if (me.role === 'staff') throw new Error('결제 장부는 관리자만 볼 수 있습니다.');
+      ym = ym || today.slice(0, 7);
+      const R = (day, card, user, place, cat, detail, people, amount, remain, receipt, extra) => Object.assign({ date: ym + '-' + day, card, user, place, cat, detail, people, amount, limit: cat === '밥값' ? people * 15000 : null, remain, receipt, group: '', note: '', parts: [], over: 0, share: 0, alert: '' }, extra || {});
+      const rows = [R('15', '우리', '김하나', '샘플식당', '밥값', '점심 식대', 4, 64000, -4000, true, { parts: ['김하나', '홍길동', '박세나', '이두리'], share: 1000, note: '간식비로 정산' }),
+        R('12', '비씨', '홍길동', '샘플카페', '밥값', '식후커피', 3, 9000, 4000, true),
+        R('11', '우리', '김하나', '샘플마트', '공용물품', '종이컵·물티슈', 0, 12800, null, false),
+        R('10', '우리', '박세나', '샘플분식', '밥값', '점심 식대', 5, 77500, -2500, true, { over: 2500, alert: '⚠️ 참여자 미선택 (초과 2500원)' }),
+        R('08', '우리', '이두리', '샘플식당', '회식', '팀 회식', 6, 180000, null, true)];
+      const real = rows.reduce((a, r) => a + r.amount, 0);
+      return { ym, months: [ym, '2026-11', '2026-10'], url: '',
+        totals: { real, meal: 150500, supply: 12800, other: 180000, unresolved: 2500, noReceipt: 1, count: rows.length },
+        cards: [{ card: '우리', meal: 141500, supply: 12800, other: 180000, total: 334300 }, { card: '비씨', meal: 9000, supply: 0, other: 0, total: 9000 }, { card: '선결제-카페', meal: 3000, supply: 0, other: 0, total: 3000, prepaid: true }],
+        snacks: [{ name: '김하나', direct: 12000, cafe: 2500, share: 1000, used: 15500, budget: 30000, left: 14500 }, { name: '홍길동', direct: 28000, cafe: 3500, share: 1000, used: 32500, budget: 30000, left: -2500 }, { name: '박세나', direct: 0, cafe: 0, share: 1000, used: 1000, budget: 30000, left: 29000 }],
+        cafe: [{ name: '김하나', after: 3000, personal: 2500, count: 2 }, { name: '홍길동', after: 0, personal: 3500, count: 1 }],
+        prepaid: [{ kind: '카페(2층)', charged: '100,000', used: '79,000', balance: '21,000', tickets: '-', status: '⚠️ 충전 필요' }, { kind: '식권', charged: '200,000', used: '160,000', balance: '40,000', tickets: '5', status: '정상' }],
+        alerts: [{ date: ym + '-10', place: '샘플분식', text: '⚠️ 참여자 미선택 (초과 2500원)' }],
+        rows, snackRows: [{ date: ym + '-09', name: '홍길동', item: '탕비실 간식 1/n', qty: 1, amount: 14000, note: '' }] };
+    },
+    async saveBoard(it) { if (me.role === 'staff') throw new Error('공지·보드판은 관리자만 작성할 수 있습니다.'); if (it.id) BOARD = BOARD.map(b => b.id === it.id ? Object.assign({}, b, it) : b); else BOARD.unshift(Object.assign({}, it, { id: 'B' + Date.now(), author: '관리자', at: today + ' 12:00' })); return BOARD.slice(); },
+    async deleteBoard(id) { BOARD = BOARD.filter(b => b.id !== id); return BOARD.slice(); },
+    async updateMyEmails(g, p) { MAILS.google = g; MAILS.payroll = p; return { google: g, payroll: p }; },
     async getCalendar(ym) {
       const d = n => { const x = plus(n); return x.getFullYear() + '-' + pad(x.getMonth() + 1) + '-' + pad(x.getDate()); };
       return { leaves: [{ date: d(2), name: '김하나', type: '연차' }, { date: d(2), name: '이두리', type: '반차' }, { date: d(6), name: '박세나', type: '휴가' }],
