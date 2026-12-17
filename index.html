@@ -22,23 +22,62 @@
   .btn { width:100%; margin-top:22px; padding:12px; border:0; border-radius:8px; background:var(--navy); color:#fff; font-size:15px; }
   .err { color:#B42318; font-size:13px; min-height:18px; margin-top:10px; }
   /* 메인 */
-  header { background:var(--navy); color:#fff; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+  .inner { max-width:1080px; margin:0 auto; }
+  header { background:var(--navy); color:#fff; padding:14px 20px; }
+  header .inner { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   header .title { font-weight:600; }
   header .who { font-size:13px; opacity:.85; }
   header button { background:transparent; border:1px solid rgba(255,255,255,.4); color:#fff; border-radius:6px; padding:5px 10px; font-size:12px; margin-left:10px; }
-  nav { display:flex; gap:4px; padding:12px 20px 0; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; }
+  nav { padding:12px 20px 0; background:#fff; border-bottom:1px solid var(--line); }
+  nav .inner { display:flex; gap:4px; overflow-x:auto; }
   nav button { border:0; background:transparent; padding:10px 14px; font-size:14px; color:var(--sub); border-bottom:2px solid transparent; white-space:nowrap; }
   nav button.on { color:var(--navy); border-bottom-color:var(--navy); font-weight:600; }
-  main { padding:20px; max-width:1100px; margin:0 auto; }
+  main { padding:22px 20px 40px; max-width:1120px; margin:0 auto; }
+  /* 넓은 화면 2단 배치 (900px 미만은 한 줄) */
+  .cols { display:grid; gap:18px; align-items:start; }
+  .cols > * { min-width:0; }
+  @media (min-width:900px) {
+    .cols { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    .cols.docs2 { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); }
+    .cols.cal2 { grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr); }
+    .side-sticky { position:sticky; top:16px; }
+    .side-sticky .month-list { max-height:calc(100vh - 60px); overflow:auto; }
+  }
+  /* 홈 */
+  .hello { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+  .hello h2 { margin:0; font-size:22px; color:var(--navy); }
+  .hello p { margin:4px 0 0; color:var(--sub); font-size:14px; }
+  .qa { display:flex; gap:8px; flex-wrap:wrap; }
+  .qa button { border:1px solid var(--line); background:#fff; border-radius:10px; padding:10px 15px; font-size:14px; color:var(--navy); }
+  .qa button.p { background:var(--navy); color:#fff; border-color:var(--navy); }
+  .hgrid { display:grid; gap:14px; align-items:start; }
+  .hgrid > div { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  @media (min-width:900px) { .hgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .hcard li small { display:block; color:var(--sub); font-size:12px; margin-top:2px; }
+  .hcard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .hcard h3 { margin:0 0 10px; font-size:14px; color:var(--sub); font-weight:600; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .hcard h3 a { font-size:12px; font-weight:400; color:var(--navy); cursor:pointer; text-decoration:none; white-space:nowrap; }
+  .hcard .big { font-size:34px; font-weight:700; color:var(--navy); line-height:1.1; }
+  .hcard .big small { font-size:14px; font-weight:400; color:var(--sub); margin-left:4px; }
+  .hcard ul { list-style:none; margin:0; padding:0; }
+  .hcard li { display:flex; gap:8px; align-items:baseline; padding:7px 0; border-bottom:1px dashed var(--line); font-size:14px; }
+  .hcard li:last-child { border-bottom:0; }
+  .hcard li em { font-style:normal; color:var(--sub); font-size:12px; margin-left:auto; white-space:nowrap; padding-left:8px; }
+  .hcard li .d { color:var(--sub); font-size:12px; flex:0 0 62px; }
+  .hcard .empty { color:var(--sub); font-size:13px; margin:2px 0; }
+  .hcard .meta { color:var(--sub); font-size:13px; margin-top:6px; }
+  .dot { width:8px; height:8px; border-radius:50%; flex:none; align-self:center; }
+  .stat2 { display:flex; gap:22px; flex-wrap:wrap; }
   .bday-banner { background:var(--pink); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:14px; color:#8a2350; }
   .search { margin-bottom:16px; max-width:320px; }
   /* 카드 */
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; gap:14px; align-items:flex-start; position:relative; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 20px; display:flex; gap:18px; align-items:flex-start; position:relative; box-shadow:0 1px 3px rgba(15,23,42,.04); }
   .card.today { border-color:#E59AB8; box-shadow:0 0 0 2px var(--pink); }
-  .avatar { width:64px; height:64px; border-radius:50%; background:#DDE3EC; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--navy); font-weight:600; overflow:hidden; }
+  .avatar { width:88px; height:88px; border-radius:50%; background:#DDE3EC; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:30px; color:var(--navy); font-weight:600; overflow:hidden; border:3px solid #fff; box-shadow:0 0 0 1px var(--line); }
   .avatar img { width:100%; height:100%; object-fit:cover; }
-  .card .name { font-weight:600; font-size:16px; }
+  .card .name { font-weight:700; font-size:18px; padding-right:52px; }
+  #myCard .card { border:0; padding:4px 0 0; box-shadow:none; }
   .card .en { font-size:12px; color:var(--sub); margin-bottom:6px; }
   .card > div:last-child { min-width:0; flex:1; }
   .card .row { font-size:13px; color:var(--text); margin-top:3px; display:flex; gap:6px; }
@@ -71,10 +110,13 @@
   .mitem { display:flex; gap:10px; align-items:baseline; padding:6px 0; border-bottom:1px dashed var(--line); font-size:13px; }
   .mitem:last-child { border-bottom:0; }
   .mitem .d { color:var(--sub); flex:0 0 74px; }
-  .mitem .x { margin-left:auto; border:1px solid var(--line); background:#fff; border-radius:6px; font-size:11px; padding:2px 8px; color:#B42318; }
-  .month-list { margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; font-size:14px; }
+  .mitem .x { flex:none; white-space:nowrap; margin-left:auto; border:1px solid var(--line); background:#fff; border-radius:6px; font-size:11px; padding:2px 8px; color:#B42318; }
+  .month-list { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; font-size:14px; }
   /* 내 정보 / 관리자 */
-  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; max-width:420px; margin-bottom:16px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  .panel .btn { max-width:240px; }
+  #inboxList { display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); align-items:start; }
+  #inboxList .icard { margin:0; }
   .panel h3 { margin:0 0 12px; font-size:16px; }
   .leave { display:flex; gap:10px; }
   .leave div { flex:1; background:var(--bg); border-radius:10px; padding:12px; text-align:center; }
@@ -88,14 +130,14 @@
   .forms button { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; text-align:left; font-size:14px; }
   .forms button small { display:block; color:var(--sub); font-size:11px; margin-top:4px; }
   .forms button.on { border-color:var(--navy); box-shadow:0 0 0 2px #DDE3EC; }
-  .panel.wide { max-width:560px; }
+  .panel.wide { }
   select, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:14px; font-family:inherit; background:#fff; }
   textarea { min-height:90px; resize:vertical; }
   .st { display:inline-block; border-radius:20px; padding:2px 9px; font-size:11px; }
   .st.w { background:#FFF4D6; color:#7A5600; } .st.ok { background:#E3F4EA; color:#1a6b3f; } .st.no { background:#FBE4E4; color:#8B2E2E; } .st.x { background:#EEF0F3; color:#6b7385; }
   .mini { border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 10px; font-size:12px; margin-right:4px; }
   .mini.p { background:var(--navy); color:#fff; border-color:var(--navy); }
-  .icard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; max-width:640px; }
+  .icard { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:12px; }
   .icard .top { display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; }
   .icard dl { display:grid; grid-template-columns:90px 1fr; gap:4px 10px; font-size:13px; margin:0 0 12px; }
   .icard dt { color:var(--sub); } .icard dd { margin:0; white-space:pre-wrap; word-break:break-all; }
@@ -120,11 +162,11 @@
   .subnav { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
   .subnav button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 16px; font-size:13px; color:var(--sub); }
   .subnav button.on { background:var(--navy); border-color:var(--navy); color:#fff; }
-  .about { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; max-width:820px; }
+  .about { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
   .about dl { display:grid; grid-template-columns:110px 1fr; gap:12px 16px; margin:0; font-size:14px; }
   .about dt { color:var(--sub); } .about dd { margin:0; white-space:pre-wrap; word-break:keep-all; }
   .ph { color:#aab; font-style:italic; }
-  .vm { display:grid; gap:14px; max-width:820px; }
+  .vm { display:grid; gap:14px; }
   .vm .blk { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 24px; }
   .vm .blk h4 { margin:0 0 8px; font-size:12px; letter-spacing:.08em; color:var(--accent); }
   .vm .blk p { margin:0; font-size:17px; line-height:1.6; white-space:pre-wrap; color:var(--navy); font-weight:600; }
@@ -175,12 +217,24 @@
 </section>
 
 <section id="app" class="hidden">
-  <header>
+  <header><div class="inner">
     <div class="title" id="companyName">직원 페이지</div>
     <div><span class="who" id="who"></span><button onclick="doLogout()">로그아웃</button></div>
-  </header>
-  <nav id="nav"></nav>
+  </div></header>
+  <nav><div class="inner" id="nav"></div></nav>
   <main>
+    <div id="tab-home" class="hidden">
+      <div class="hello">
+        <div><h2 id="helloName"></h2><p id="helloDate"></p></div>
+        <div class="qa">
+          <button class="p" onclick="goSched()">＋ 일정 등록</button>
+          <button onclick="goForm('휴가신청서')">휴가 신청</button>
+          <button onclick="tab('docs')">서류 발급</button>
+        </div>
+      </div>
+      <div id="homeBday" class="bday-banner hidden"></div>
+      <div class="hgrid" id="homeGrid"></div>
+    </div>
     <div id="tab-company" class="hidden">
       <div class="subnav" id="subnav">
         <button data-s="overview" onclick="sub('overview')">회사개요</button>
@@ -204,7 +258,10 @@
         <span class="legend"><i class="b">🎂 생일</i><i class="b lv">🌴 휴가·휴무</i><i class="b ev">📌 일정</i></span>
         <button class="addbtn" onclick="openSched()">＋ 일정 등록</button>
       </div>
-      <div class="panel wide hidden" id="schedPanel">
+      <div class="cols cal2">
+      <div class="cal" id="cal"></div>
+      <div class="side-sticky">
+      <div class="panel hidden" id="schedPanel">
         <h3>일정 등록 <small style="font-weight:400;color:var(--sub)">미팅·외근·출장 등 (휴가는 [서류 → 휴가신청서]로 신청하면 승인 후 자동 표시)</small></h3>
         <div class="sgrid">
           <div id="schedWhoWrap" class="hidden"><label>대상 직원</label><select id="schedWho"></select></div>
@@ -218,10 +275,17 @@
         <div style="display:flex;gap:8px"><button class="btn" id="schedSave" onclick="saveSched()">등록</button><button class="btn" style="background:#fff;color:var(--navy);border:1px solid var(--line)" onclick="closeSched()">닫기</button></div>
         <div class="err" id="schedMsg"></div>
       </div>
-      <div class="cal" id="cal"></div>
       <div class="month-list" id="monthList"></div>
+      </div>
+      </div>
     </div>
-    <div id="tab-me" class="hidden">
+    <div id="tab-me" class="hidden"><div class="cols">
+      <div class="panel" id="profilePanel">
+        <h3>내 프로필</h3>
+        <div id="myCard"></div>
+        <p class="note" style="margin-bottom:0">정보가 바뀌었으면 관리자에게 수정을 요청해 주세요.</p>
+      </div>
+      <div>
       <div class="panel" id="leavePanel">
         <h3>내 연차</h3>
         <div class="leave" id="leave"></div>
@@ -234,20 +298,25 @@
         <button class="btn" onclick="doChangePin()">변경</button>
         <div class="err" id="pinMsg"></div>
       </div>
-    </div>
-    <div id="tab-docs" class="hidden">
+      </div>
+    </div></div>
+    <div id="tab-docs" class="hidden"><div class="cols docs2">
+      <div>
       <h3 class="sec">서류 신청</h3>
       <div class="forms" id="formList"></div>
-      <div class="panel wide hidden" id="formPanel">
+      <div class="panel hidden" id="formPanel">
         <h3 id="formTitle"></h3>
         <div id="targetWrap" class="hidden"><label>대상 직원 (대리 신청)</label><select id="target"></select></div>
         <div id="formFields"></div>
         <button class="btn" id="submitBtn" onclick="doSubmit()">결재 올리기</button>
         <div class="err" id="formMsg"></div>
       </div>
+      </div>
+      <div>
       <h3 class="sec">내 서류</h3>
       <div class="table-wrap"><table id="myDocs"></table></div>
-    </div>
+      </div>
+    </div></div>
     <div id="tab-inbox" class="hidden">
       <p class="note" id="inboxNote"></p>
       <div id="inboxList"></div>
@@ -332,7 +401,7 @@ async function doLogin() {
 
 function doLogout() {
   call('logout', TOKEN); TOKEN = null; DATA = null; CALDATA = {}; SELDAY = null; closeSched();
-  CUR_FORM = null; DOCS = null; document.getElementById('formPanel').classList.add('hidden');
+  CUR_FORM = null; DOCS = null; PENDING_FORM = null; DOCS_LOADING = false; document.getElementById('formPanel').classList.add('hidden');
   document.getElementById('app').classList.add('hidden');
   document.getElementById('login').classList.remove('hidden');
 }
@@ -343,12 +412,107 @@ function showApp(r) {
   document.getElementById('companyName').textContent = (DATA.company || '') + ' 직원 페이지';
   const MGR = DATA.role === 'admin' || DATA.role === 'director';
   document.getElementById('who').textContent = r.name + '님' + ({ admin: ' (관리자)', director: ' (이사)' }[DATA.role] || '');
-  const tabs = [['company', '회사'], ['people', '직원 목록'], ['cal', '일정 달력'], ['docs', '서류'], ['me', '내 정보']];
+  ME_NAME = r.name;
+  const tabs = [['home', '홈'], ['company', '회사'], ['people', '직원 목록'], ['cal', '일정 달력'], ['docs', '서류'], ['me', '내 정보']];
   if (MGR) tabs.push(['inbox', '결재함'], ['ledger', '서류대장'], ['admin', '전체 인사정보']);
   document.getElementById('nav').innerHTML = tabs.map(([k, l]) => `<button data-k="${k}" onclick="tab('${k}')">${l}</button>`).join('');
   CAL = new Date(DATA.today + 'T00:00:00');
-  renderPeople(); renderCal(); renderMe(); renderAdmin(); renderAbout();
-  tab('people');
+  renderPeople(); renderCal(); renderMe(); renderAdmin(); renderAbout(); renderHome();
+  tab('home');
+}
+
+/* ---------- 홈 (오늘 요약) ---------- */
+let ME_NAME = '', PENDING_FORM = null, DOCS_LOADING = false;
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const isoPlus = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+const mdW = iso => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8))} (${WD[new Date(iso + 'T00:00:00').getDay()]})`;
+const hcard = (title, link, body) => `<div class="hcard"><h3><span>${title}</span>${link || ''}</h3>${body}</div>`;
+const hlink = (k, text) => `<a onclick="tab('${k}')">${text} ›</a>`;
+const itemLi = (x, d) => {
+  const e = x.ev, sub = e ? [e.title, e.time, e.place && '@ ' + e.place].filter(Boolean).join(' · ') : '';
+  return `<li>${d ? `<span class="d">${esc(d)}</span>` : ''}<span class="dot" style="background:${x.t === 'lv' ? '#2E9E63' : '#3B6BB5'}"></span>
+    <span>${esc(x.text.replace(/^\S+\s/, ''))}${sub ? `<small>${esc(sub)}</small>` : ''}</span></li>`;
+};
+
+function renderHome() {
+  if (!DATA) return;
+  const T = DATA.today, td = new Date(T + 'T00:00:00');
+  document.getElementById('helloName').textContent = `${ME_NAME}님, 안녕하세요`;
+  document.getElementById('helloDate').textContent = `${td.getFullYear()}년 ${td.getMonth() + 1}월 ${td.getDate()}일 ${WD[td.getDay()]}요일`;
+
+  // 달력 데이터 (오늘 ~ 7일 뒤가 걸친 달)
+  const months = [...new Set([T, isoPlus(T, 7)].map(s => s.slice(0, 7)))];
+  months.forEach(ym => { if (!CALDATA[ym]) loadCal(ym); });
+  const ready = months.every(ym => CALDATA[ym]);
+  const cdOf = iso => CALDATA[iso.slice(0, 7)];
+  const loading = '<p class="empty">불러오는 중...</p>';
+  const C = {};
+
+  // 1) 오늘 부재·일정
+  const seenEv = new Set();
+  let todayBody = loading;
+  if (ready) {
+    const items = dayItems(T, cdOf(T)).filter(x => x.t !== 'b');
+    items.forEach(x => x.ev && seenEv.add(x.ev.id));
+    todayBody = items.length ? `<ul>${items.map(x => itemLi(x)).join('')}</ul>` : '<p class="empty">오늘은 휴가·외근 일정이 없어요. 모두 사무실에 있어요.</p>';
+  }
+  C.today = (hcard('오늘 휴가·외근', hlink('cal', '달력'), todayBody));
+
+  // 2) 다가오는 7일
+  let upBody = loading;
+  if (ready) {
+    const up = [];
+    for (let i = 1; i <= 7; i++) {
+      const iso = isoPlus(T, i);
+      dayItems(iso, cdOf(iso)).filter(x => x.t !== 'b').forEach(x => {
+        if (x.ev) { if (seenEv.has(x.ev.id)) return; seenEv.add(x.ev.id); }
+        up.push(itemLi(x, mdW(iso)));
+      });
+    }
+    upBody = up.length ? `<ul>${up.slice(0, 8).join('')}</ul>${up.length > 8 ? `<p class="meta">외 ${up.length - 8}건 · 달력에서 확인하세요</p>` : ''}` : '<p class="empty">다음 7일 동안 등록된 일정이 없어요.</p>';
+  }
+  C.up = (hcard('다가오는 7일', hlink('cal', '전체 일정'), upBody));
+
+  // 3) 생일 (오늘 ~ 30일)
+  const bds = DATA.people.filter(p => p.birthday).map(p => {
+    const d = new Date(td.getFullYear(), Number(p.birthday.slice(0, 2)) - 1, Number(p.birthday.slice(3)));
+    if (d < td) d.setFullYear(d.getFullYear() + 1);
+    return { name: p.fields['성함'], dd: Math.round((d - td) / 864e5), md: p.birthday };
+  }).filter(b => b.dd <= 30).sort((a, b) => a.dd - b.dd);
+  C.bday = (hcard('🎂 다가오는 생일', hlink('people', '직원 목록'), bds.length
+    ? `<ul>${bds.map(b => `<li><span>${esc(b.name)}</span><em>${b.dd === 0 ? '오늘 🎉' : `${Number(b.md.slice(0, 2))}/${Number(b.md.slice(3))} · D-${b.dd}`}</em></li>`).join('')}</ul>`
+    : '<p class="empty">30일 안에 생일인 직원이 없어요.</p>'));
+  const todays = bds.filter(b => b.dd === 0);
+  const hb = document.getElementById('homeBday');
+  hb.classList.toggle('hidden', !todays.length);
+  hb.innerHTML = todays.length ? '🎉 오늘은 <b>' + todays.map(b => esc(b.name)).join(', ') + '</b>님의 생일입니다. 축하 인사 전해 주세요!' : '';
+
+  // 4) 내 연차
+  const lv = DATA.myLeave;
+  C.leave = lv && (hcard('내 연차', hlink('me', '자세히'),
+    `<div class="big">${esc(lv.잔여)}<small>일 남음</small></div>
+     <p class="meta">발생 ${esc(lv.발생)} · 사용 ${esc(lv.사용)}${lv.다음발생일 && lv.다음발생일 !== '-' ? ` · 다음 발생 ${esc(lv.다음발생일)}` : ''}</p>`));
+
+  // 5) 서류 / 결재
+  const MGR = DATA.role === 'admin' || DATA.role === 'director';
+  if (!DOCS && !DOCS_LOADING && TOKEN) { DOCS_LOADING = true; loadDocs(true).finally(() => { DOCS_LOADING = false; }); }
+  let docBody = loading;
+  if (DOCS) {
+    const mine = DOCS.mine || [];
+    const going = mine.filter(d => d.status === '1차대기' || d.status === '2차대기').length;
+    const ready2 = mine.filter(d => d.hasPdf).length;
+    const stat = (n, l, k) => `<div><div class="big">${n}<small>건</small></div><p class="meta" style="margin-top:2px">${k ? `<a onclick="tab('${k}')" style="color:var(--navy);cursor:pointer">${l} ›</a>` : l}</p></div>`;
+    docBody = `<div class="stat2">${MGR ? stat((DOCS.inbox || []).length, '내 결재 대기', 'inbox') : ''}${stat(going, '진행 중인 내 신청', 'docs')}${stat(ready2, '발급 완료', 'docs')}</div>`;
+  }
+  C.docs = (hcard(MGR ? '결재 · 서류' : '내 서류', hlink('docs', '서류'), docBody));
+
+  document.getElementById('homeGrid').innerHTML = [[C.today, C.leave], [C.up], [C.bday, C.docs]].map(col => `<div>${col.filter(Boolean).join('')}</div>`).join('');
+}
+
+function goSched() { tab('cal'); openSched(); }
+function goForm(name) {
+  PENDING_FORM = name;
+  tab('docs'); // 서류를 불러온 뒤 해당 양식을 자동으로 펼침
 }
 
 /* ---------- 회사 (회사개요 / 비전&미션 / 조직도) ---------- */
@@ -387,7 +551,7 @@ function renderAbout() {
   sub('overview');
 }
 
-const TABS = ['company', 'people', 'cal', 'docs', 'me', 'inbox', 'ledger', 'admin'];
+const TABS = ['home', 'company', 'people', 'cal', 'docs', 'me', 'inbox', 'ledger', 'admin'];
 function tab(k) {
   TABS.forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== k));
   if (['docs', 'inbox', 'ledger'].includes(k)) loadDocs();
@@ -403,7 +567,10 @@ function renderPeople() {
   const banner = document.getElementById('todayBanner');
   banner.classList.toggle('hidden', !todays.length);
   banner.innerHTML = todays.length ? '🎉 오늘은 <b>' + todays.map(p => esc(p.fields['성함'])).join(', ') + '</b>님의 생일입니다. 생일 축하합니다!' : '';
-  document.getElementById('grid').innerHTML = list.map(p => {
+  document.getElementById('grid').innerHTML = list.map(personCard).join('') || '<p class="note">검색 결과가 없습니다.</p>';
+}
+
+function personCard(p) {
     const f = p.fields, isToday = p.birthday === todayMD();
     const bd = p.birthday ? Number(p.birthday.slice(0, 2)) + '월 ' + Number(p.birthday.slice(3)) + '일' + (p.age != null ? ` (만 ${p.age}세)` : '') : '-';
     const av = p.photo ? `<img src="${p.photo}" alt="">` : esc(String(f['성함'] || '?').slice(0, 1));
@@ -416,7 +583,6 @@ function renderPeople() {
       ${rows.map(([k, v]) => `<div class="row"><span>${k}</span><b>${v ? esc(v) : '<i style="color:#aaa">비공개</i>'}</b></div>`).join('')}
       ${p.hasCard ? `<button class="cardbtn" data-no="${esc(f['사번'])}" data-name="${esc(f['성함'])}" onclick="showCard(this.dataset.no, this.dataset.name)">🪪 명함 보기</button>` : ''}
       </div></div>`;
-  }).join('') || '<p class="note">검색 결과가 없습니다.</p>';
 }
 
 async function showCard(no, name) {
@@ -447,6 +613,7 @@ async function loadCal(ym) {
   catch (e) { CALDATA[ym] = { leaves: [], events: [], error: (e && e.message) || '일정을 불러오지 못했습니다.' }; }
   finally { CAL_LOADING.delete(ym); }
   if (TOKEN && ym === ymOf(CAL)) renderCal();
+  if (TOKEN) renderHome();
 }
 
 // 날짜별 항목 모으기
@@ -506,6 +673,7 @@ function openSched() {
   if (mgr) document.getElementById('schedWho').innerHTML = DATA.people.map(x => `<option value="${esc(x.fields['사번'])}"${x.fields['사번'] === DATA.me ? ' selected' : ''}>${esc(x.fields['성함'])}</option>`).join('');
   p.classList.remove('hidden');
   document.getElementById('schedTitle').focus();
+  p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function closeSched() { document.getElementById('schedPanel').classList.add('hidden'); }
 
@@ -532,6 +700,9 @@ async function delSched(id) {
 }
 
 function renderMe() {
+  const mine = DATA.people.find(p => String(p.fields['사번']).toUpperCase() === String(DATA.me || '').toUpperCase());
+  document.getElementById('profilePanel').classList.toggle('hidden', !mine);
+  document.getElementById('myCard').innerHTML = mine ? personCard(mine) : '';
   const lv = DATA.myLeave;
   document.getElementById('leavePanel').classList.toggle('hidden', !lv);
   if (!lv) return;
@@ -587,9 +758,10 @@ function closePopup() {
 let DOCS = null, CUR_FORM = null;
 const stBadge = s => `<span class="st ${({ '승인': 'ok', '반려': 'no', '취소': 'x' })[s] || 'w'}">${esc(s === '1차대기' ? '1차 결재 대기' : s === '2차대기' ? '최종 결재 대기' : s)}</span>`;
 
-async function loadDocs() {
-  try { DOCS = await call('getDocCenter', TOKEN); } catch (e) { alert(e.message || e); return; }
-  renderForms(); renderMyDocs(); renderInbox(); renderLedger();
+async function loadDocs(quiet) {
+  try { DOCS = await call('getDocCenter', TOKEN); } catch (e) { if (!quiet) alert(e.message || e); return; }
+  renderForms(); renderMyDocs(); renderInbox(); renderLedger(); renderHome();
+  if (PENDING_FORM) { const i = DOCS.forms.findIndex(f => f.name === PENDING_FORM); PENDING_FORM = null; if (i >= 0) pickForm(i); }
 }
 
 function renderForms() {
