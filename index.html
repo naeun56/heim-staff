@@ -19,6 +19,12 @@
   label { display:block; font-size:13px; color:var(--sub); margin:14px 0 6px; }
   input { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; font-family:inherit; }
   input:focus { outline:2px solid var(--navy); border-color:transparent; }
+  .pw { position:relative; }
+  .pw input { padding-right:44px; }
+  .pw input::-ms-reveal, .pw input::-ms-clear { display:none; }
+  .pw .eye { position:absolute; right:4px; top:50%; transform:translateY(-50%); width:36px; height:36px; border:0; background:none; cursor:pointer; color:var(--sub); display:flex; align-items:center; justify-content:center; padding:0; border-radius:6px; }
+  .pw .eye:hover { color:var(--navy); background:rgba(0,0,0,.04); }
+  .pw .eye svg { width:20px; height:20px; }
   .btn { width:100%; margin-top:22px; padding:12px; border:0; border-radius:8px; background:var(--navy); color:#fff; font-size:15px; }
   .err { color:#B42318; font-size:13px; min-height:18px; margin-top:10px; }
   /* 메인 */
@@ -313,7 +319,7 @@
     <label for="empNo">사번</label>
     <input id="empNo" autocomplete="username" placeholder="예: H001">
     <label for="pin">PIN</label>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="숫자 PIN">
+    <div class="pw"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="숫자 PIN"><button type="button" class="eye" onclick="togglePw(this)" aria-label="PIN 보기" title="PIN 보기"></button></div>
     <button class="btn" id="loginBtn" onclick="doLogin()">로그인</button>
     <div class="err" id="loginErr"></div>
   </div>
@@ -408,8 +414,8 @@
       </div>
       <div class="panel">
         <h3>PIN 변경</h3>
-        <label>현재 PIN</label><input id="oldPin" type="password" inputmode="numeric">
-        <label>새 PIN (숫자 4~8자리)</label><input id="newPin" type="password" inputmode="numeric">
+        <label>현재 PIN</label><div class="pw"><input id="oldPin" type="password" inputmode="numeric"><button type="button" class="eye" onclick="togglePw(this)" aria-label="PIN 보기" title="PIN 보기"></button></div>
+        <label>새 PIN (숫자 4~8자리)</label><div class="pw"><input id="newPin" type="password" inputmode="numeric"><button type="button" class="eye" onclick="togglePw(this)" aria-label="PIN 보기" title="PIN 보기"></button></div>
         <button class="btn" onclick="doChangePin()">변경</button>
         <div class="err" id="pinMsg"></div>
       </div>
@@ -642,6 +648,41 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 document.getElementById('pin').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 if (!IS_GAS && !USE_API) document.getElementById('demoBar').classList.remove('hidden');
 
+/* PIN 보기 눈 아이콘 (항상 표시) */
+const EYE_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 5.2A9.6 9.6 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+document.querySelectorAll('.pw .eye').forEach(b => { b.innerHTML = EYE_ON; });
+function togglePw(btn) {
+  const inp = btn.parentElement.querySelector('input'), show = inp.type === 'password';
+  inp.type = show ? 'text' : 'password';
+  btn.innerHTML = show ? EYE_OFF : EYE_ON;
+  btn.title = show ? 'PIN 숨기기' : 'PIN 보기'; btn.setAttribute('aria-label', btn.title);
+  inp.focus();
+}
+function resetPw() { document.querySelectorAll('.pw input').forEach(i => { i.type = 'password'; }); document.querySelectorAll('.pw .eye').forEach(b => { b.innerHTML = EYE_ON; b.title = 'PIN 보기'; }); }
+
+/* 새로고침해도 로그인 유지: 이 탭(창)에만 저장 → 탭을 닫으면 자동 로그아웃. 서버 세션(6시간)이 끝나면 다시 로그인. */
+const SS_KEY = 'heimStaffSession';
+const saveSess = (r, lastTab) => { try { const o = JSON.parse(sessionStorage.getItem(SS_KEY) || '{}'); sessionStorage.setItem(SS_KEY, JSON.stringify(Object.assign(o, r ? { token: r.token, name: r.name } : {}, lastTab ? { tab: lastTab } : {}))); } catch (e) {} };
+const clearSess = () => { try { sessionStorage.removeItem(SS_KEY); } catch (e) {} };
+async function restoreSession() {
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem(SS_KEY) || 'null'); } catch (e) {}
+  if (!s || !s.token) return;
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = '로그인 유지 중...';
+  try {
+    TOKEN = s.token;
+    DATA = await call('getData', TOKEN);
+    showApp({ name: s.name || '' });
+    if (s.tab && s.tab !== 'home' && TABS.includes(s.tab) && document.querySelector(`#nav button[data-k="${s.tab}"]`)) tab(s.tab);
+  } catch (e) {
+    TOKEN = null; DATA = null; clearSess();
+    document.getElementById('loginErr').textContent = (e && e.message) || '다시 로그인해 주세요.';
+  } finally { btn.disabled = false; btn.textContent = '로그인'; }
+}
+setTimeout(restoreSession, 0);
+
 async function doLogin() {
   const err = document.getElementById('loginErr'), btn = document.getElementById('loginBtn');
   err.textContent = '';
@@ -652,7 +693,8 @@ async function doLogin() {
     const r = await call('login', empNo, pin);
     TOKEN = r.token;
     DATA = await call('getData', TOKEN);
-    document.getElementById('pin').value = '';
+    document.getElementById('pin').value = ''; resetPw();
+    saveSess(r);
     showApp(r);
     if (r.popup) showPopup(r.popup, r.name);
   } catch (e) {
@@ -661,6 +703,7 @@ async function doLogin() {
 }
 
 function doLogout() {
+  clearSess(); resetPw();
   call('logout', TOKEN); TOKEN = null; DATA = null; CALDATA = {}; SELDAY = null; closeSched();
   CUR_FORM = null; DOCS = null; PENDING_FORM = null; DOCS_LOADING = false; PAY = null; PAYF = '전체'; ORD = null; ORDF = '진행 중'; AC = null; ACV = 'list'; ACM = ''; PERMS = null; document.getElementById('oMsg').textContent = ''; document.getElementById('formPanel').classList.add('hidden');
   document.getElementById('app').classList.add('hidden');
@@ -1362,6 +1405,7 @@ function renderAbout() {
 
 const TABS = ['home', 'company', 'people', 'cal', 'docs', 'order', 'me', 'inbox', 'ledger', 'acct', 'pay', 'admin', 'settings'];
 function tab(k) {
+  saveSess(null, k);
   TABS.forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== k));
   if (['docs', 'inbox', 'ledger'].includes(k)) loadDocs();
   if (k === 'pay') loadPay(PAY && PAY.ym);
